@@ -1,0 +1,16 @@
+{
+ "copied_at": "2026-11-23T16:31:10+09:00",
+ "source": "alpha_signal app (99_Extra/03_개인/01_주식/alpha_signal), engine ai-dual-2026-11-02",
+ "note": "Strategy code is frozen here for the forward record. The app may change; this copy does not.",
+ "sha256": {
+  "broker_quotes.py": "33e33da9dccea207aa0a144d2bb9a3ed0410b7e4a46789553ee1814096769b85",
+  "core.py": "b562ddacbc570f61963b3b47d374ff043eb555ae7e57d8b157c989eb287fd3a1",
+  "daily_sync.py": "3f67f06ef6e71465865ff0fd7207e107414a5a9f9fc9e9318ca3a11f1ec0af3e",
+  "market_analysis.py": "a19421dbafaa3af2d44e9db4ac72de009c401abb9a4b14a221d561c435bb8fb2",
+  "policy.json": "8e6eebadaa3f4ab9cf03e9f67b3e6f2a7e78849932f60cbe3e362402ff48d61f",
+  "providers.py": "110f2224708ca0b73d014272b2b312508f6f460158ed65fe60bb101f7e59cf86",
+  "research.py": "03c5520c2f28566526baf4905497a3c223d3bf6b62337072a0ffa482f27920ab",
+  "securities.py": "e4bfcffce921d5bd3d96ffd5bdb27eed3769ad13b029a67b59a1fd7969639887",
+  "trade_planner.py": "39dddd7aa377fb71e73775cb91732002b4828ed0eeabb9f75622842ad3e89c22"
+ }
+}

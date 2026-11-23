@@ -1,0 +1,19 @@
+{
+ "file": "README.md",
+ "sha256": "eb32527a9edee42ba501184d10d91cd886e549041eea43f0c436301481462837",
+ "stamped": {
+  "freetsa": {
+   "file": "PREREGISTRATION.freetsa.tsr",
+   "granted": true,
+   "time": "Nov 23 07:36:25 2026 GMT",
+   "imprint_matches": true
+  },
+  "digicert": {
+   "file": "PREREGISTRATION.digicert.tsr",
+   "granted": true,
+   "time": "Nov 23 07:36:26 2026 GMT",
+   "imprint_matches": true
+  }
+ },
+ "note": "Evaluation rules fixed before the first forward record."
+}
