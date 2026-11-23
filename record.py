@@ -17,6 +17,7 @@ import fcntl
 import hashlib
 import json
 import os
+import platform
 import shutil
 import sqlite3
 import subprocess
@@ -37,14 +38,17 @@ import research  # noqa: E402
 import trade_planner  # noqa: E402
 
 KST = ZoneInfo('Asia/Seoul')
+# Per-computer state (the price DB is rebuilt from KRX on a new computer; records live in this repo on the USB).
 STATE = Path.home() / 'Library' / 'Application Support' / 'alpha-signal-forward'
 DB_PATH = STATE / 'prices.sqlite3'
 LOG = STATE / 'record.log'
-APP_DB = Path('/Volumes/SAMSUMG_128/bkl/99_Extra/03_개인/01_주식/alpha_signal/data/real.sqlite3')
+BOOTSTRAP_WEEKDAYS = 100  # signals need 61 sessions; ~100 weekdays covers holidays with room to spare
 RECORD_VERSION = 'forward-record-v1-2026-11-23'
 LLM_TARGETS = 5
 MODELS = [providers.CLAUDE_MODEL, providers.OPENAI_MODEL]
-TSAS = {'freetsa': 'https://freetsa.org/tsr', 'digicert': 'http://timestamp.digicert.com'}
+# system_ca: the TSA chains to a root in macOS's /etc/ssl/cert.pem, so openssl can verify it with no download.
+TSAS = {'freetsa': dict(url='https://freetsa.org/tsr', system_ca=False),
+        'digicert': dict(url='http://timestamp.digicert.com', system_ca=True)}
 NOREPLY = '25317564+hyeokyun-kr@users.noreply.github.com'
 KEEP = ('market', 'symbol', 'name', 'date', 'close', 'ma20', 'ma60', 'momentum20', 'momentum60',
         'atr14', 'stop_pct', 'avg_value20', 'rank_value', 'eligible', 'price_eligible', 'reasons')
@@ -59,23 +63,52 @@ def log(message):
 
 
 def bootstrap_db():
-    """First run only: copy bars from the app's DB (read-only) so 60-day signals exist."""
+    """First run on a computer: fetch the last BOOTSTRAP_WEEKDAYS weekdays of KRX bars into a new local DB.
+
+    Signals use only the last 61 sessions, so a computer with 100 weekdays of history computes the same
+    record as one with a year of history. Built in a temp file and renamed, so an interrupted run restarts cleanly.
+    """
     if DB_PATH.exists():
         return
     STATE.mkdir(parents=True, exist_ok=True)
-    tmp = DB_PATH.with_suffix('.tmp')
+    tmp = DB_PATH.with_name('prices.building.sqlite3')
     if tmp.exists():
         tmp.unlink()
-    cols = 'date,market,symbol,name,open,high,low,close,volume,fx_krw,source'
-    src = sqlite3.connect(f'file:{APP_DB}?mode=ro', uri=True)
-    try:
+    day, days = date.today() - timedelta(days=1), []
+    while len(days) < BOOTSTRAP_WEEKDAYS:
+        if day.weekday() < 5:
+            days.append(day.isoformat())
+        day -= timedelta(days=1)
+    log(f'bootstrap: fetching {len(days)} weekdays of KRX bars (first run on this computer, a few minutes)')
+    added = 0
+    for d in sorted(days):
+        try:
+            text, _ = providers.krx_csv(d)
+        except ValueError as exc:
+            if daily_sync.NO_DATA in str(exc):
+                continue  # holiday
+            raise
         with core.connect(tmp) as db:
-            db.executemany(f'INSERT INTO bars({cols}) VALUES ({",".join("?" * 11)})',
-                           src.execute(f'SELECT {cols} FROM bars'))
-    finally:
-        src.close()
+            core.import_csv(db, text, daily_sync.SOURCE)
+        added += 1
     tmp.rename(DB_PATH)
-    log(f'bootstrap: copied bars from {APP_DB.name}')
+    log(f'bootstrap: {added} sessions stored')
+
+
+def sync_until_current():
+    """Fetch every due KRX day (daily_sync does at most 60 per call). Returns (state, message, added, empty)."""
+    added, empty = [], []
+    for _ in range(20):
+        sync = daily_sync._collect(str(DB_PATH))
+        if sync.get('state') != 'done':
+            return 'error', sync.get('message'), added, empty
+        added += sync.get('added') or []
+        empty += sync.get('empty') or []
+        with core.connect(DB_PATH) as db:
+            remaining = [d for d in daily_sync.due_days(db) if d not in empty]
+        if not remaining:
+            return 'done', None, added, empty
+    return 'error', 'too many due days', added, empty
 
 
 def round_floats(value):
@@ -92,47 +125,62 @@ def compact(s):
     return round_floats({k: s.get(k) for k in KEEP if k in s})
 
 
-def message_hex(reply_text):
-    """The hashed message inside `openssl ts -reply -text` (hex dump lines after 'Message data:')."""
+def timestamp_query(digest: bytes) -> bytes:
+    """DER TimeStampReq (RFC 3161): version 1, SHA-256 imprint, certReq TRUE. Built here so no openssl is needed."""
+    algorithm = bytes.fromhex('300d06096086480165030402010500')  # AlgorithmIdentifier sha256, NULL params
+    imprint = b'\x30\x31' + algorithm + b'\x04\x20' + digest
+    body = b'\x02\x01\x01' + imprint + b'\x01\x01\xff'
+    return b'\x30' + bytes([len(body)]) + body
+
+
+def read_reply(reply: bytes, digest: bytes):
+    """Minimal TimeStampResp check: PKIStatus granted, our hash inside the token, and genTime (UTC)."""
     import re
-    out, inside = [], False
-    for line in reply_text.splitlines():
-        if line.strip().startswith('Message data:'):
-            inside = True
-            continue
-        if inside:
-            m = re.match(r'\s+[0-9a-f]{4} - (.*?)\s{2,}', line + '  ')
-            if not m:
-                break
-            out.extend(re.findall(r'[0-9a-f]{2}', m.group(1)))
-    return ''.join(out)
+
+    def header(i):  # -> (value start, value end) for the DER element at i
+        n = reply[i + 1]
+        if n < 0x80:
+            return i + 2, i + 2 + n
+        k = n & 0x7f
+        size = int.from_bytes(reply[i + 2:i + 2 + k], 'big')
+        return i + 2 + k, i + 2 + k + size
+
+    outer, _ = header(0)          # TimeStampResp SEQUENCE
+    info, _ = header(outer)       # PKIStatusInfo SEQUENCE
+    v0, v1 = header(info)         # status INTEGER
+    status = int.from_bytes(reply[v0:v1], 'big')
+    at = reply.find(digest)
+    gen = re.search(rb'\x18[\x0f-\x20](\d{14}(?:\.\d{1,6})?Z)', reply[at:]) if at >= 0 else None
+    time = None
+    if gen:
+        g = gen.group(1).decode()
+        time = f'{g[0:4]}-{g[4:6]}-{g[6:8]}T{g[8:10]}:{g[10:12]}:{g[12:]}'
+    return dict(granted=status in (0, 1), imprint_matches=at >= 0, time=time)
 
 
 def timestamp(data: bytes, base: Path):
-    """RFC 3161 timestamps of SHA-256(data) from two independent TSAs. Only the hash leaves this Mac."""
-    openssl = shutil.which('openssl') or '/usr/local/bin/openssl'
-    digest = hashlib.sha256(data).hexdigest()
-    query = base.with_suffix('.tsq')
-    subprocess.run([openssl, 'ts', '-query', '-digest', digest, '-sha256', '-cert', '-out', str(query)],
-                   check=True, capture_output=True)
+    """RFC 3161 timestamps of SHA-256(data) from two independent TSAs. Only the hash leaves this computer."""
+    digest = hashlib.sha256(data).digest()
+    query = timestamp_query(digest)
+    base.with_suffix('.tsq').write_bytes(query)
+    openssl = shutil.which('openssl')
     results = {}
-    for name, url in TSAS.items():
+    for name, tsa in TSAS.items():
         try:
-            req = urllib.request.Request(url, data=query.read_bytes(),
-                                         headers={'Content-Type': 'application/timestamp-query'})
+            req = urllib.request.Request(tsa['url'], data=query, headers={'Content-Type': 'application/timestamp-query'})
             with urllib.request.urlopen(req, timeout=30) as r:
                 reply = r.read(200_000)
             path = base.parent / f'{base.name}.{name}.tsr'
             path.write_bytes(reply)
-            text = subprocess.run([openssl, 'ts', '-reply', '-in', str(path), '-text'],
-                                  check=True, capture_output=True, text=True).stdout
-            granted = 'Status: Granted' in text
-            stamped = next((l.split(':', 1)[1].strip() for l in text.splitlines() if l.startswith('Time stamp:')), None)
-            results[name] = dict(file=path.name, granted=granted, time=stamped,
-                                 imprint_matches=message_hex(text) == digest)
+            result = dict(file=path.name, **read_reply(reply, digest))
+            if tsa['system_ca'] and openssl and Path('/etc/ssl/cert.pem').exists():
+                v = subprocess.run([openssl, 'ts', '-verify', '-digest', digest.hex(), '-in', str(path),
+                                    '-CAfile', '/etc/ssl/cert.pem'], capture_output=True, text=True)
+                result['chain_verified'] = 'Verification: OK' in (v.stdout + v.stderr)
+            results[name] = result
         except Exception as exc:  # one TSA failing must not stop the record
             results[name] = dict(error=type(exc).__name__ + ': ' + str(exc)[:200])
-    return digest, results
+    return digest.hex(), results
 
 
 def git(*args, cwd=ROOT):
@@ -152,15 +200,19 @@ def run(dry_run=False, no_llm=False, out_dir=None):
         return 'done'
 
     bootstrap_db()
-    sync = daily_sync._collect(str(DB_PATH))
-    if sync.get('state') != 'done':
-        log(f'KRX sync not ready: {sync.get("message")}')
+    state, message, added, empty = sync_until_current()
+    if state != 'done':
+        log(f'KRX sync not ready: {message}')
         return 'not-ready'
+    sync = dict(added=added, empty=empty)
     with core.connect(DB_PATH) as db:
         as_of = daily_sync.last_date(db)
     previous = sorted(p for p in (ROOT / 'records').glob('20*.json') if p.name < record_path.name)
     if previous and not dry_run:
         last = json.loads(previous[-1].read_text(encoding='utf-8'))
+        if as_of < last['as_of']:
+            log(f'ERROR local price DB ({as_of}) is behind {previous[-1].name} ({last["as_of"]}): no record')
+            return 'stale-db'
         if last['as_of'] == as_of:
             log(f'as_of {as_of} unchanged since {previous[-1].name} (holiday?): no new record')
             return 'unchanged'
@@ -200,6 +252,7 @@ def run(dry_run=False, no_llm=False, out_dir=None):
         created_at=now.isoformat(timespec='seconds'),
         created_at_utc=now.astimezone(timezone.utc).isoformat(timespec='seconds'),
         run_day=run_day.isoformat(),
+        runner=hashlib.sha256(platform.node().encode()).hexdigest()[:8],  # which computer ran it, not its name
         as_of=as_of,
         expected_last_session=expected.isoformat(),
         evaluation_rule=('Outcomes start at the OPEN of the first KRX session after created_at '
@@ -226,7 +279,9 @@ def run(dry_run=False, no_llm=False, out_dir=None):
     )
     out_dir.mkdir(parents=True, exist_ok=True)
     data = (json.dumps(record, ensure_ascii=False, indent=1, sort_keys=False) + '\n').encode('utf-8')
-    record_path.write_bytes(data)
+    partial = record_path.with_name(record_path.name + '.partial')  # not *.json, so a cut-off write is never a record
+    partial.write_bytes(data)
+    os.replace(partial, record_path)
     log(f'wrote {record_path.name}: as_of {as_of}, entries {len(entries)}, watch {len(watch)}, '
         f'llm {[m for m, r in reviews.items() if "error" not in r]}')
     if dry_run:
@@ -249,12 +304,44 @@ def run(dry_run=False, no_llm=False, out_dir=None):
     return 'recorded'
 
 
+def check():
+    """Setup check for this computer (used by 설치.command). Prints one line per item; returns True if all OK."""
+    ok = True
+
+    def item(name, good, detail=''):
+        nonlocal ok
+        ok = ok and good
+        print(('OK   ' if good else 'FAIL ') + name + (f' — {detail}' if detail else ''))
+
+    item('Python 3.9+', sys.version_info >= (3, 9), sys.version.split()[0])
+    try:
+        names = set(providers.key_module().available())
+    except Exception as exc:
+        names = set()
+        item('API key file on USB', False, str(exc)[:120])
+    for k in ('KRX_API_KEY', 'ANTHROPIC_API_KEY', 'OPENAI_API_KEY', 'NAVER_CLIENT_ID', 'NAVER_CLIENT_SECRET',
+              'NAVER_SEARCH_PROVIDER'):
+        item(k, k in names)
+    STATE.mkdir(parents=True, exist_ok=True)
+    item('local state folder', os.access(STATE, os.W_OK), str(STATE))
+    item('price DB on this computer', DB_PATH.exists(), 'built from KRX on the first run if missing')
+    r = subprocess.run(['git', 'ls-remote', 'origin', 'HEAD'], cwd=ROOT, capture_output=True, text=True)
+    item('GitHub push access', r.returncode == 0,
+         'run: gh auth login --hostname github.com --git-protocol https --web && gh auth setup-git'
+         if r.returncode else '')
+    print(('OK   ' if shutil.which('openssl') else 'SKIP ') + 'openssl (optional: DigiCert chain check)')
+    return ok
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--dry-run', action='store_true', help='no timestamp, no git; write to --out-dir')
     ap.add_argument('--no-llm', action='store_true', help='skip news and LLM calls (testing only)')
     ap.add_argument('--out-dir', help='record folder (default: records/)')
+    ap.add_argument('--check', action='store_true', help='check this computer\'s setup and exit')
     args = ap.parse_args()
+    if args.check:
+        sys.exit(0 if check() else 1)
     STATE.mkdir(parents=True, exist_ok=True)
     with open(STATE / 'run.lock', 'w') as lock:
         try:

@@ -39,6 +39,15 @@ openssl ts -reply -in stamps/2026-11-23.freetsa.tsr -text   # shows the time and
 # (certificates: freetsa.org/files/cacert.pem + tsa.crt; DigiCert's public timestamp chain)
 ```
 
+## Running on any Mac
+
+The repo lives on a USB drive used by more than one Mac. `설치.command` (double-click) installs the weekday schedule on the current Mac and runs `record.py --check`. A Mac without a local price DB rebuilds it from KRX (about 100 weekdays, ~5 minutes); signals use only the last 61 sessions, so the record is identical (tested 2026-11-23: same `as_of`, market context, all 17 `price_eligible` stocks and LLM targets). Only the Mac with the drive plugged in runs; an existing `records/<day>.json` stops any second run. `runner` in each record is a short hash of the computer name.
+
+## Changelog
+
+- 2026-11-23 first record (`records/2026-11-23.json`).
+- 2026-11-23 recorder only, after the first record — no change to the frozen strategy, LLM targets or evaluation: portable setup (`설치.command`, KRX bootstrap, catch-up sync), timestamps requested in pure Python (openssl optional; time now stored as ISO 8601 UTC), `runner` field, atomic record write.
+
 ## Files
 
 | Path | What |
