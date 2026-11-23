@@ -61,4 +61,4 @@ echo
 echo "지금 한 번 실행합니다. 'USB 접근 허용' 창이 뜨면 허용을 누르세요."
 echo "(이 Mac에서 처음이면 가격 자료를 새로 받느라 5분쯤 걸립니다. 로그: $STATE/record.log)"
 launchctl kickstart "gui/$(id -u)/$LABEL"
-read -r -p "Enter를 누르면 닫힙니다." _
+[ "${1:-}" = "--no-wait" ] || read -r -p "Enter를 누르면 닫힙니다." _
