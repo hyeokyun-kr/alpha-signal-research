@@ -1,5 +1,5 @@
 {
- "file": "README.md",
+ "file": "PREREGISTRATION.md",
  "sha256": "eb32527a9edee42ba501184d10d91cd886e549041eea43f0c436301481462837",
  "stamped": {
   "freetsa": {
@@ -15,5 +15,5 @@
    "imprint_matches": true
   }
  },
- "note": "Evaluation rules fixed before the first forward record."
+ "note": "Evaluation rules fixed before the first forward record. PREREGISTRATION.md is README.md exactly as stamped (commit 1941b80); later README edits only add sections, listed in its Changelog."
 }

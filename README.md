@@ -56,6 +56,6 @@ The repo lives on a USB drive used by more than one Mac. `설치.command` (doubl
 | `frozen/` | strategy code exactly as recorded, with hashes |
 | `records/` | one JSON per run day |
 | `stamps/` | RFC 3161 query/replies and a summary per day |
-| `PREREGISTRATION.json` | SHA-256 and timestamps of this README at the first commit |
+| `PREREGISTRATION.md` / `.json` | the README exactly as stamped before the first record, with its SHA-256 and timestamps |
 
 Not investment advice. No orders are placed.
