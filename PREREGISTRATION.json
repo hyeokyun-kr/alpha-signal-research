@@ -15,5 +15,5 @@
    "imprint_matches": true
   }
  },
- "note": "Evaluation rules fixed before the first forward record. PREREGISTRATION.md is README.md exactly as stamped (commit 1941b80); later README edits only add sections, listed in its Changelog."
+ "note": "Evaluation rules fixed before the first forward record. PREREGISTRATION.md is README.md exactly as stamped (commit 1941b80). README.md has since been reworded and extended (see its Changelog); PREREGISTRATION.md is the reference for the rules."
 }
