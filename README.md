@@ -1,33 +1,86 @@
 # Alpha Signal Ledger
 
-A forward test of a rule-based Korean equity strategy and two LLM reviewers. Every KRX trading day it records what the rules and the models said before prices move, and timestamps the record with two independent RFC 3161 authorities.
+A forward test of a rule-based Korean equity strategy and two LLM reviewers. Every KRX trading day the ledger records what the rules and the models said before prices move, and proves the time of each record with RFC 3161 timestamps from two independent authorities.
 
-Status: private, public release planned for May 2027. The evaluation was fixed and timestamped before the first record ([PREREGISTRATION.md](PREREGISTRATION.md)).
+Status: recording since 2026-11-23, private until release (planned May 2027). The evaluation was fixed and timestamped before the first record ([PREREGISTRATION.md](PREREGISTRATION.md)).
 
 한국어: [README.ko.md](README.ko.md)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/timeline_dark.png">
+  <img alt="Timeline of the first record: inputs end before the record is timestamped; returns are measured from the next open over 5, 10 and 20 sessions" src="docs/images/timeline_light.png">
+</picture>
+
 ## Purpose
 
-Backtesting LLM stock calls on past news is unreliable: the model may already know from its training data what happened next. This project tests them forward instead. Each judgment is recorded when it is made and scored later against prices that did not exist yet. The trading rules are tested the same way, alongside the models.
+Backtesting LLM stock calls on past news is unreliable: the model may already know from its training data what happened next. The ledger tests them forward instead. Each judgment is stored when it is made and scored later against prices that did not exist yet. The trading rules are tested the same way, alongside the models.
 
-Git history can be rewritten, so each record is also timestamped by two independent time-stamping authorities.
+## At a glance
+
+| | |
+| --- | --- |
+| Market | KRX (KOSPI and KOSDAQ), daily bars from the KRX OPEN API |
+| Strategy | Trend following with a market-wide filter, frozen from alpha_signal engine `ai-dual-2026-11-02` |
+| LLM reviewers | Claude Opus 5.5 and GPT-6.1 Sol, same input, market stance and per-stock decision with cited sources |
+| News input | Naver News search, last 7 days, titles and summaries |
+| Scoring | Next open to the close after 5, 10 and 20 sessions, 0.6% round-trip cost, against an equal-weight benchmark |
+| Proof of time | SHA-256 of each record, timestamped by FreeTSA and DigiCert |
 
 ## How it works
 
+```mermaid
+flowchart LR
+  K["KRX OPEN API<br/>daily bars"] --> D[("Price DB")]
+  D --> R["Frozen rules<br/>frozen/"]
+  R -->|"top 5 price_eligible"| T["LLM targets"]
+  N["Naver News<br/>last 7 days"] --> M
+  T --> M["Claude Opus 5.5<br/>GPT-6.1 Sol"]
+  M --> V{"Answer check<br/>retry once"}
+  R --> J["records/YYYY-MM-DD.json"]
+  V --> J
+  J --> H["SHA-256"]
+  H --> S["FreeTSA · DigiCert<br/>RFC 3161"]
+  S --> G["stamps/ · git push"]
+```
+
 Once per KRX trading day, after the previous session's data is published:
 
-1. **Prices.** Append the previous session's daily bars from the KRX OPEN API to a local price database.
-2. **Rules.** Run the strategy in `frozen/` on bars up to the last completed session (`as_of`). The code is a fixed copy of the alpha_signal engine `ai-dual-2026-11-02`; file hashes are in `frozen/FROZEN.json`.
-3. **LLM review.** Collect Naver News results from the last 7 days (titles and summaries) for the market and for the LLM targets. Claude Opus 5.5 and GPT-6.1 Sol get the same input and return a market stance (`allow`, `caution`, `avoid`, `unknown`) and a decision per stock (`keep`, `review`, `avoid`), citing source IDs from the input.
-4. **Record.** Write `records/<run day>.json`, timestamp its SHA-256 (`stamps/`), commit and push.
+1. **Prices.** Append the previous session's daily bars to the local price database.
+2. **Rules.** Run the strategy in `frozen/` on bars up to the last completed session (`as_of`). File hashes are in `frozen/FROZEN.json`.
+3. **LLM review.** Collect news for the market and for the LLM targets. Both models get the same input and return a market stance (`allow`, `caution`, `avoid`, `unknown`) and a decision per stock (`keep`, `review`, `avoid`), citing source IDs from the input.
+4. **Record.** Write `records/<run day>.json`, timestamp its SHA-256, commit and push.
 
 There is at most one record per trading day. A missed day stays missing; records are never back-filled or rewritten.
 
-**LLM targets.** The top 5 stocks with `price_eligible = True` (passes the stock-level rules) in the strategy's rank order. The strategy's own news review covers only its watch list, which is empty while the market filter blocks entries. Selecting by the stock-level rules gives the models a sample every day.
+**LLM targets.** The top 5 stocks with `price_eligible = True` (passes the stock rules) in rank order. The app's own news review covers at most 3 stocks from its watch list, which applies stricter tests (20-day traded value ≥ KRW 10 billion, stop width ≤ 8%) and is often empty in a weak market; it has been empty in every record so far. Selecting by the stock rules gives the models a sample every day.
 
-**Answer validation.** The frozen code rejects an answer whose markets or stocks differ from the input, or that cites sources not in the input. If an answer is rejected or the call fails, the recorder asks once more with the same input; if that fails too, the model has no judgment that day. Every attempt is stored in `attempts`, with the raw text of rejected answers.
+**Answer check.** The frozen code rejects an answer whose markets or stocks differ from the input, or that cites sources not in the input. If an answer is rejected or the call fails, the recorder asks once more with the same input; if that fails too, the model has no judgment that day. Every attempt is stored in `attempts`, with the raw text of rejected answers.
 
 **Reproducibility.** The rules read only the last 61 sessions, so the rule output of any record can be recomputed from public KRX daily bars with the code in `frozen/`.
+
+### Strategy rules
+
+| Rule | Condition |
+| --- | --- |
+| Trend | close > 20-day average > 60-day average |
+| Momentum | 20-day and 60-day returns > 0 |
+| Liquidity | 20-day average traded value ≥ KRW 1 billion |
+| Volatility | stop width max(4%, 2 × ATR14 / close) ≤ 12% |
+| Extension | close − 20-day average ≤ 2 × ATR14 |
+| Price continuity | no open-to-previous-close gap above 30% in the last 60 sessions |
+| Rank | (0.6 × 60-day return + 0.4 × 20-day return) ÷ (ATR14 / close) |
+| Market filter | at least 100 liquid stocks, at least 50% of them above their 60-day average, and their median 20-day return > 0 |
+
+A stock that passes every rule except the market filter is `price_eligible`. A stock that also passes the market filter enters the strategy's buy list (`entries_after_market_rule`).
+
+### Market filter
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/market_filter_dark.png">
+  <img alt="Market filter in 2026: share of liquid KRX stocks above their 60-day average and their median 20-day return, with periods where entries were allowed shaded" src="docs/images/market_filter_light.png">
+</picture>
+
+The filter has been off since mid-October 2026 (last open on the 2026-10-12 close), so the strategy's buy list is empty in every record so far. The chart uses the same frozen function as the records; its values for each record's `as_of` equal the record's `market_context`.
 
 ## Evaluation
 
@@ -41,33 +94,86 @@ Summary of [PREREGISTRATION.md](PREREGISTRATION.md), fixed before the first reco
 | Benchmark | Equal-weight KRX stocks with 20-day average traded value ≥ KRW 1 billion, same entry day |
 | Statistics | Mean and median excess return, hit rate, stock-days, block bootstrap by date |
 
-Groups: the strategy's buy list (`entries_after_market_rule`), stocks passing the stock rules only (`price_eligible`), LLM targets by decision (per model and where both models agree), and the benchmark.
+```mermaid
+flowchart TD
+  U["KRX stocks with a signal<br/>2,746"] --> P["price_eligible<br/>8"]
+  U --> B["Benchmark<br/>liquid KRX stocks, equal weight"]
+  P -->|"market filter on"| E["Strategy buy list<br/>0 (filter off)"]
+  P -->|"top 5 by rank"| T["LLM targets<br/>5"]
+  T --> C["Claude<br/>keep · review · avoid"]
+  T --> G["GPT<br/>keep · review · avoid"]
+```
+
+<sub>Counts from the 2026-11-24 record.</sub>
 
 Questions:
 
 1. Does `price_eligible` beat the benchmark?
-2. Among LLM targets, do `keep` stocks beat `avoid` stocks?
+2. Among LLM targets, do `keep` stocks beat `avoid` stocks? (per model, and where both models agree)
 3. Does a market stance of `avoid` precede weaker benchmark returns?
 
 Every group is reported, including null results. Parameters stay fixed for the whole record; a change starts a new record version, reported separately.
+
+## Example record
+
+From [`records/2026-11-23.json`](records/2026-11-23.json), trimmed to one item per list and a few fields:
+
+```json
+{
+  "run_day": "2026-11-23",
+  "created_at": "2026-11-23T16:36:36+09:00",
+  "as_of": "2026-11-20",
+  "market_context": {"2026-11-23": {"KR": {"sample": 792, "above_ma60_fraction": 0.195707,
+                                            "median_momentum20": -0.121354, "allow_entries": false}}},
+  "counts": {"price_eligible": 17, "entries_after_market_rule": 0, "watchlist": 0, "llm_targets": 5},
+  "llm_targets": {"symbols": ["093320", "079940", "293490", "000400", "003490"]},
+  "price_eligible": [{"symbol": "093320", "name": "케이아이엔엑스", "close": 173000.0, "momentum20": 0.27864,
+                      "eligible": false, "reasons": ["시장 추세 약화"]}],
+  "news": {"items": [{"id": "N1", "title": "블랙먼데이···코스피 3.31% 폭락",
+                      "published_at": "2026-11-23T07:32:00+00:00"}]},
+  "llm_reviews": {
+    "claude-opus-5-5": {
+      "markets": [{"market": "KR", "stance": "avoid", "source_ids": ["N1", "N3", "N6", "N11", "N13", "N14", "N17", "N20"]}]
+    },
+    "gpt-6.1-sol": {
+      "markets": [{"market": "KR", "stance": "caution", "source_ids": ["N3", "N11", "N14", "N20"]}],
+      "candidates": [{"symbol": "003490", "decision": "review", "source_ids": ["N43", "N44", "N45", "N49", "N51"],
+                      "catalyst": "…", "invalidation": "…", "reason": "…"}]
+    }
+  }
+}
+```
+
+## Verification
+
+Anyone can check a record's time:
+
+```sh
+shasum -a 256 records/2026-11-23.json                      # compare with "sha256" in stamps/2026-11-23.json
+openssl ts -reply -in stamps/2026-11-23.freetsa.tsr -text  # "Message data" is the same hash, "Time stamp" the time
+openssl ts -verify -digest <sha256> -sha256 -in stamps/2026-11-23.freetsa.tsr \
+  -CAfile cacert.pem -untrusted tsa.crt                    # FreeTSA certificates: freetsa.org/files/
+```
+
+Checks run so far (by the author, 2026-11-23 and 11-24; no independent review yet):
+
+| Check | Result |
+| --- | --- |
+| Record and `PREREGISTRATION.md` hashes vs. the hash inside each timestamp reply | 6 of 6 match (2 records + pre-registration, 2 authorities each) |
+| Certificate chains (`openssl ts -verify`) | 6 of 6 OK |
+| Pre-registration before the first record | stamped 16:36:25 KST, first record stamped 16:37:49 KST (2026-11-23) |
+| `frozen/` files vs. `FROZEN.json` | 9 of 9 match |
+| Record rebuilt on a fresh price DB downloaded from KRX | same `as_of`, market context, 17 `price_eligible` stocks and LLM targets |
+| Dry run without LLM calls vs. the 2026-11-24 record | same `as_of`, counts and LLM targets |
+| Retry logic on 5 simulated answers (rejected then valid, rejected twice, valid, network error, refusal) | all as expected |
 
 ## Limitations
 
 - About 5 LLM targets per day, so the sample grows slowly.
 - The news input is search-result titles and summaries, not full articles.
 - One market (KRX).
-- The record started in a weak market.
-
-## Verification
-
-Each record's SHA-256 is timestamped by FreeTSA and DigiCert (`stamps/<day>.freetsa.tsr`, `stamps/<day>.digicert.tsr`, summary in `stamps/<day>.json`). `PREREGISTRATION.md` is stamped the same way (`stamps/PREREGISTRATION.*`).
-
-```sh
-shasum -a 256 records/2026-11-23.json                      # compare with "sha256" in stamps/2026-11-23.json
-openssl ts -reply -in stamps/2026-11-23.freetsa.tsr -text  # "Message data" is the same hash, "Time stamp" the time
-```
-
-For a full chain check, use `openssl ts -verify -digest <sha256> -sha256 -in <tsr> -CAfile <CA cert> -untrusted <TSA cert>` with FreeTSA's `cacert.pem` and `tsa.crt`, or DigiCert's public timestamping chain.
+- The record started in a weak market; the strategy's buy list has been empty throughout.
+- The evaluation code is not written yet. It will follow PREREGISTRATION.md.
 
 ## Changelog
 
@@ -76,7 +182,7 @@ Only the recorder has changed since the first record. The strategy, LLM targets 
 ### 2026-11-24
 
 - Retry a rejected or failed LLM answer once with the same input; store every attempt in `attempts`, with the raw text of rejected answers. Prompted by this day's record, in which Claude's answer was rejected (market list did not match the input) and discarded. That record is unchanged.
-- Reworded README; added Korean README.
+- README rewritten, Korean README and figures added (`docs/make_figures.py`).
 
 ### 2026-11-23
 
@@ -86,14 +192,16 @@ Only the recorder has changed since the first record. The strategy, LLM targets 
 
 ## Files
 
-| Path | Contents |
-| --- | --- |
-| `record.py` | daily recorder (`--dry-run`, `--no-llm`, `--check`) |
-| `frozen/` | strategy code used for the record, with hashes |
-| `records/` | one JSON per trading day |
-| `stamps/` | RFC 3161 queries, replies and per-day summaries |
-| `PREREGISTRATION.md`, `.json` | evaluation as stamped before the first record; its hash and timestamps |
-| `README.ko.md` | Korean README |
-| `설치.command`, `제거.command` | install / remove the macOS schedule |
+```
+record.py               daily recorder (--dry-run, --no-llm, --check)
+frozen/                 strategy code used for the record; SHA-256 per file in FROZEN.json
+records/                one JSON per trading day
+stamps/                 RFC 3161 queries, replies and per-day summaries
+PREREGISTRATION.md      evaluation as stamped before the first record (.json: hash and timestamps)
+docs/make_figures.py    README figures, from the records and the local price DB
+docs/images/            figures, light and dark
+README.ko.md            Korean README
+설치.command / 제거.command   install / remove the macOS schedule
+```
 
 Not investment advice. No orders are placed.
