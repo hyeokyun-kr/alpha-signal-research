@@ -45,6 +45,9 @@ LOG = STATE / 'record.log'
 BOOTSTRAP_WEEKDAYS = 100  # signals need 61 sessions; ~100 weekdays covers holidays with room to spare
 RECORD_VERSION = 'forward-record-v1-2026-11-23'
 LLM_TARGETS = 5
+# Recorder only (2026-11-24): one more try on the same input when an LLM answer fails; every attempt is recorded.
+LLM_RETRIES = 1
+RAW_TEXT_LIMIT = 30000  # characters of a failed answer kept in the record (past answers: ~2-8k)
 MODELS = [providers.CLAUDE_MODEL, providers.OPENAI_MODEL]
 # system_ca: the TSA chains to a root in macOS's /etc/ssl/cert.pem, so openssl can verify it with no download.
 TSAS = {'freetsa': dict(url='https://freetsa.org/tsr', system_ca=False),
@@ -183,6 +186,36 @@ def timestamp(data: bytes, base: Path):
     return digest.hex(), results
 
 
+def analyze_with_attempts(news_bundle, model):
+    """The frozen market_analysis.analyze, tried up to 1 + LLM_RETRIES times on the same input.
+
+    The frozen code throws the model's answer away when it fails its checks, so each call to the
+    model is captured here and every attempt is kept in the record (failed ones with the raw answer).
+    """
+    attempts, real_ask = [], providers.ask
+    for n in range(1, 2 + LLM_RETRIES):
+        seen = {}
+
+        def ask(*args, **kwargs):
+            seen['response'] = real_ask(*args, **kwargs)
+            return seen['response']
+
+        providers.ask = ask  # market_analysis calls providers.ask on this same module
+        try:
+            result = market_analysis.analyze(news_bundle, model)
+        except Exception as exc:
+            r = seen.get('response') or {}
+            attempts.append(dict(attempt=n, error=type(exc).__name__ + ': ' + str(exc)[:300],
+                                 complete=r.get('complete'), refused=r.get('refused'), truncated=r.get('truncated'),
+                                 usage=r.get('usage'), raw_text=(r.get('text') or '')[:RAW_TEXT_LIMIT] or None))
+            continue
+        finally:
+            providers.ask = real_ask
+        attempts.append(dict(attempt=n, error=None, usage=result.get('usage')))
+        return {**result, 'attempts': attempts}
+    return dict(error=attempts[-1]['error'], attempts=attempts)
+
+
 def git(*args, cwd=ROOT):
     return subprocess.run(['git', *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
 
@@ -239,10 +272,7 @@ def run(dry_run=False, no_llm=False, out_dir=None):
                 if 'error' in news_bundle:
                     reviews[model] = dict(error='news collection failed')
                     continue
-                try:
-                    reviews[model] = market_analysis.analyze(news_bundle, model)
-                except Exception as exc:
-                    reviews[model] = dict(error=type(exc).__name__ + ': ' + str(exc)[:300])
+                reviews[model] = analyze_with_attempts(news_bundle, model)
 
     entries = [s for s in candidates if s['eligible']]
     price_ok = [s for s in candidates if s.get('price_eligible')]
@@ -274,7 +304,8 @@ def run(dry_run=False, no_llm=False, out_dir=None):
             {k: news_bundle.get(k) for k in ('created_at', 'candidates', 'items', 'queries', 'errors', 'complete',
                                              'coverage', 'error')}),
         llm_reviews={m: round_floats({k: r.get(k) for k in ('provider', 'model', 'requested_model', 'created_at',
-                                                           'markets', 'candidates', 'input_sha256', 'usage', 'error')})
+                                                           'markets', 'candidates', 'input_sha256', 'usage', 'error',
+                                                           'attempts')})
                      for m, r in reviews.items()},
     )
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -283,7 +314,8 @@ def run(dry_run=False, no_llm=False, out_dir=None):
     partial.write_bytes(data)
     os.replace(partial, record_path)
     log(f'wrote {record_path.name}: as_of {as_of}, entries {len(entries)}, watch {len(watch)}, '
-        f'llm {[m for m, r in reviews.items() if "error" not in r]}')
+        f'llm {[m for m, r in reviews.items() if "error" not in r]}, '
+        f'attempts { {m: len(r.get("attempts") or []) for m, r in reviews.items()} }')
     if dry_run:
         return 'dry-run'
 
