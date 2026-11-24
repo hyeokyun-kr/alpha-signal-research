@@ -1,0 +1,52 @@
+{
+ "period": "selection",
+ "data": [
+  "2010-01-04",
+  "2019-12-30"
+ ],
+ "rows": 4880220,
+ "as_built": {
+  "start": "2010-04-01",
+  "end": "2019-12-30",
+  "days": 2405,
+  "total_return": -0.039877510805734206,
+  "cagr": -0.004254951561864617,
+  "max_drawdown": -0.042811247805002006,
+  "closed_trades": 93,
+  "win_rate": 0.23655913978494625,
+  "profit_factor": 0.541431365627519,
+  "attribution": {
+   "net_pnl": -797550.2161146849,
+   "realized_net": -780867.8861147203,
+   "unrealized_after_entry_cost": -16682.329999964684,
+   "assumed_costs": 225808.16384318538,
+   "price_fx_pnl_before_costs": -571742.0522714995
+  },
+  "halted": false,
+  "first_day_loss_reached_1m": null,
+  "trades_spanning_corporate_action": 1,
+  "pnl_of_those_trades": -9532.199999999983
+ },
+ "no_halt": {
+  "start": "2010-04-01",
+  "end": "2019-12-30",
+  "days": 2405,
+  "total_return": -0.039877510805734206,
+  "cagr": -0.004254951561864617,
+  "max_drawdown": -0.042811247805002006,
+  "closed_trades": 93,
+  "win_rate": 0.23655913978494625,
+  "profit_factor": 0.541431365627519,
+  "attribution": {
+   "net_pnl": -797550.2161146849,
+   "realized_net": -780867.8861147203,
+   "unrealized_after_entry_cost": -16682.329999964684,
+   "assumed_costs": 225808.16384318538,
+   "price_fx_pnl_before_costs": -571742.0522714995
+  },
+  "halted": false,
+  "first_day_loss_reached_1m": null,
+  "trades_spanning_corporate_action": 1,
+  "pnl_of_those_trades": -9532.199999999983
+ }
+}

@@ -22,7 +22,8 @@ STUDY = ROOT / 'study'
 SETS = {
     'PROTOCOL': ['PROTOCOL.md', 'PLAN.md', 'fetch_krx.py', 'build_prices.py', 'rules.py', 'backtest.py',
                  'candidates.py', 'test_rules.py', 'test_backtest.py', 'stamp.py'],
-    'PICK': ['results/pick.json', 'results/selection.json'],
+    'PICK': ['results/pick.json', 'results/selection.json', 'results/pick_run1.json', 'results/selection_run1.json',
+             'results/data_checks.json', 'results/data_checks_run1.json', 'build_prices.py', 'check_data.py', 'PROTOCOL.md'],
 }
 
 

@@ -1,0 +1,15 @@
+{
+ "name": "PICK",
+ "created_at": "2026-11-24T09:53:29+00:00",
+ "sha256": {
+  "results/pick.json": "22ec4ba025bfa357e0a95b998a783c14e978d824f38bd1eb18e96058fe1fe1d2",
+  "results/selection.json": "a0458afc8d097a9ea12116149f2890d3021de7126d485369011d12549543761c",
+  "results/pick_run1.json": "62419b3bf6c8afac68e8f3173964be837a03a2ed295385eb44e49738a8ebd470",
+  "results/selection_run1.json": "243f73416edf41503348d1578a4ba56c87836e6d58a11efc934bdab7765742c7",
+  "results/data_checks.json": "110947f16a5763171cece826a8aeaa56bac9f4804cc634e369af491dee1dae53",
+  "results/data_checks_run1.json": "29927dbddbec6d7b68bf0cb2de6b9bee9e5b1543588adc5072ef374caba2efa7",
+  "build_prices.py": "415a0a5fe9b15ded47fcfe9be50e3e945b579d13ca99f54a9c2b0efcf30c4934",
+  "check_data.py": "116c100a071c0c9dc2643b4bc719824f6a085b10e470f3468fc255909ab938e5",
+  "PROTOCOL.md": "b0d86bb9f23efeb33329e19209f2a8ece47efefc7f641393c001631e5cd21dd7"
+ }
+}

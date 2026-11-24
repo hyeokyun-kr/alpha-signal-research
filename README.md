@@ -114,6 +114,26 @@ Questions:
 
 Every group is reported, including null results. Parameters stay fixed for the whole record; a change starts a new record version, reported separately.
 
+## Historical test (2010-2025)
+
+The forward record takes years. A historical test answers part of the question now: the same rules on 15 years of KRX data they have never seen (they were written on 2025-10 to 2026-10), with five alternatives fixed in advance, a selection period and a holdout run once. Full write-up: [study/REPORT.md](study/REPORT.md).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/study_equity_dark.png">
+  <img alt="Growth of 1 for the app rules and benchmarks in the selection and holdout periods" src="docs/images/study_equity_light.png">
+</picture>
+
+| After 0.3% cost each way | 2011-2019 (selection) | 2020-2025 (holdout) |
+| --- | ---: | ---: |
+| App stock rules, no market filter (the pick) | +5.1% a year, Sharpe 0.36 | +3.6% a year, Sharpe 0.28 |
+| App stock rules with market filter | +3.1%, Sharpe 0.32 | +7.6%, Sharpe 0.62 |
+| Equal weight of the same liquid stocks | −3.1% | +0.4% |
+| KOSPI-like index, before costs | +1.0% | +8.3% |
+
+The app's complete trading rules (stops, position sizing, loss halt), once a price-adjustment defect in the app's own engine is corrected: −3.9% over 2010-2019; over 2020-2025 −4.4% without the loss halt, or +3.5% as built, which stopped trading in August 2021.
+
+**Verdict: no reliable edge after costs.** The rules beat an equal-weight portfolio of the same stocks, but every 90% interval includes zero, the Deflated Sharpe Ratio is 0.36, the pick trails the KOSPI-like index in the holdout, and at 0.5% cost each way its return falls to +0.7% a year in 2011-2019 and −0.6% in 2020-2025. Standard 12-1 momentum and 1-month reversal lost money in both periods. The protocol and the pick were timestamped before the holdout was computed.
+
 ## Example record
 
 From [`records/2026-11-23.json`](records/2026-11-23.json), trimmed to one item per list and a few fields:
@@ -183,6 +203,7 @@ Only the recorder has changed since the first record. The strategy, LLM targets 
 
 - Retry a rejected or failed LLM answer once with the same input; store every attempt in `attempts`, with the raw text of rejected answers. Prompted by this day's record, in which Claude's answer was rejected (market list did not match the input) and discarded. That record is unchanged.
 - README rewritten, Korean README and figures added (`docs/make_figures.py`).
+- Historical test of the rules on KRX data 2010-2025 (`study/`), separate from the forward record.
 
 ### 2026-11-23
 
@@ -199,6 +220,7 @@ records/                one JSON per trading day
 stamps/                 RFC 3161 queries, replies and per-day summaries
 PREREGISTRATION.md      evaluation as stamped before the first record (.json: hash and timestamps)
 docs/make_figures.py    README figures, from the records and the local price DB
+study/                  historical test 2010-2025: protocol, code, stamps, results (study/REPORT.md)
 docs/images/            figures, light and dark
 README.ko.md            Korean README
 설치.command / 제거.command   install / remove the macOS schedule

@@ -1,0 +1,6 @@
+{
+ "candidate": "C2_rules_without_market_filter",
+ "rule": "highest annualized Sharpe of daily net returns",
+ "deflated_sharpe": 0.3586936307663482,
+ "sharpe_expected_max_of_unskilled": 0.4787461344974214
+}

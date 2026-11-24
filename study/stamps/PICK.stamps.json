@@ -1,0 +1,19 @@
+{
+ "manifest": "PICK.json",
+ "sha256": "3fe635efcc505594b05beb313b1bef8087b580d0bb58ea0f4de054ea4af701ab",
+ "stamped": {
+  "freetsa": {
+   "file": "PICK.freetsa.tsr",
+   "granted": true,
+   "imprint_matches": true,
+   "time": "2026-11-24T09:53:30Z"
+  },
+  "digicert": {
+   "file": "PICK.digicert.tsr",
+   "granted": true,
+   "imprint_matches": true,
+   "time": "2026-11-24T09:53:30Z",
+   "chain_verified": true
+  }
+ }
+}

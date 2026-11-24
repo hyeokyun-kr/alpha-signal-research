@@ -49,12 +49,20 @@ def read_raw() -> pd.DataFrame:
 
 
 REUSE_GAP_DAYS = 365   # a code that reappears after a year without rows is treated as a new listing
+# KRX's daily limit is +30% of the base price; with tick rounding no normal day closes above +30.05%.
+# A larger rise (217 rows in 2010-2026: re-listings after consolidations, placeholder prices) means the base
+# was not adjusted, so it is not a return anyone earned: the series is cut there and starts again as a new
+# code. Large falls are kept as real losses (e.g. liquidation trading before a delisting).
+MAX_UP = 0.301
 
 
 def adjust(df: pd.DataFrame) -> pd.DataFrame:
     df = df.sort_values(['code', 'date'], kind='mergesort').reset_index(drop=True)
-    gap = df['date'].diff().dt.days.where(df['code'] == df['code'].shift())
-    era = (gap > REUSE_GAP_DAYS).groupby(df['code']).cumsum()
+    same = df['code'] == df['code'].shift()
+    gap = df['date'].diff().dt.days.where(same)
+    base0 = df['close'] - df['change']
+    up = (base0 > 0) & (df['close'] / base0 - 1 > MAX_UP) & same
+    era = ((gap > REUSE_GAP_DAYS) | up).groupby(df['code']).cumsum()
     df['code'] = df['code'].where(era == 0, df['code'] + '#' + (era + 1).astype(str))
     base = df['close'] - df['change']
     ret = np.where((base > 0) & (df['close'] > 0), df['close'] / base - 1, np.nan)

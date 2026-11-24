@@ -1,0 +1,31 @@
+{
+ "rows_above_limit": 218,
+ "threshold": 0.301,
+ "largest": [
+  {
+   "date": "2013-09-11",
+   "code": "008080",
+   "name": "에스와이코퍼레이션",
+   "close": 67000,
+   "change": 66999,
+   "ret": 66999.0
+  },
+  {
+   "date": "2026-02-09",
+   "code": "052670",
+   "name": "제일바이오",
+   "close": 625000,
+   "change": 622920,
+   "ret": 299.4807692308
+  },
+  {
+   "date": "2015-07-06",
+   "code": "008705",
+   "name": "아남전자우",
+   "close": 128000,
+   "change": 110500,
+   "ret": 6.3142857143
+  }
+ ],
+ "note": "Rows whose rise from KRX base price exceeds the +30% daily limit plus tick rounding; cut by build_prices.py."
+}
