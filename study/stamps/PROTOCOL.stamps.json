@@ -1,0 +1,19 @@
+{
+ "manifest": "PROTOCOL.json",
+ "sha256": "1e12f32f2c951bcbc11de45099b2992aa2236548b9e6ab0ac014f46ef30514ec",
+ "stamped": {
+  "freetsa": {
+   "file": "PROTOCOL.freetsa.tsr",
+   "granted": true,
+   "imprint_matches": true,
+   "time": "2026-11-24T06:45:33Z"
+  },
+  "digicert": {
+   "file": "PROTOCOL.digicert.tsr",
+   "granted": true,
+   "imprint_matches": true,
+   "time": "2026-11-24T06:45:34Z",
+   "chain_verified": true
+  }
+ }
+}

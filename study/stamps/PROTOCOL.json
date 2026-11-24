@@ -1,0 +1,16 @@
+{
+ "name": "PROTOCOL",
+ "created_at": "2026-11-24T06:45:32+00:00",
+ "sha256": {
+  "PROTOCOL.md": "f88eb18277f30e48d943805d153af68c2517c0ffa76d929490e9054fe41b8208",
+  "PLAN.md": "1f7d3537aef62e8f3b6ce14702e810fd38c44d41cee60cc09012c76ecd87a62a",
+  "fetch_krx.py": "ebf45d5bd24ade0741f1f951a80dd6ee1f6aad5709a78d68dd3a402c91c33ae3",
+  "build_prices.py": "7d8be0c9ddff7d7a9a795b91b7ddcd158f7bf74c708701f217f9bc6f2da4c127",
+  "rules.py": "a6b177facfcc1f25f23514e5958cddbc09af7a9dfa7a63806e85b5c313a131f5",
+  "backtest.py": "33f9ba59d117058e393bf3e26e539611f2b26024df35c434bae0de013f6adc7e",
+  "candidates.py": "fc886a8c75aa67b34945544502115d914060605a680cb27a908a93c1415ea5ff",
+  "test_rules.py": "380b4c6bd41b8ce0de909b958e90276dfd0e410d5e4657f820213d9f068a35d0",
+  "test_backtest.py": "63ec70868530b9bea3d4e0b108f348a6e0509c5624ef34c17501a49029f9e69a",
+  "stamp.py": "cda0af3dbde03770ea5389284f290400f5e904d9a3a78bb6ae44506bd1e1ad8b"
+ }
+}
