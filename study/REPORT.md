@@ -91,23 +91,35 @@ Every interval includes zero. The Deflated Sharpe Ratio puts the chance that C2'
 
 ## The app's complete trading rules
 
-The app as built is not just a stock-selection rule: it enters at the next open, sets a volatility stop (raised as prices rise), exits after 20 sessions, sizes each position so one trade risks at most KRW 50,000, deploys at most KRW 5m of a KRW 20m paper account, and stops all new entries for good once the account is KRW 1m (5%) below its start or peak. Run with the frozen engine ([app_backtest.py](app_backtest.py)):
+The app as built is not just a stock-selection rule: it enters at the next open, sets a volatility stop (raised as prices rise), exits after 20 sessions, sizes each position so one trade risks at most KRW 50,000, deploys at most KRW 5m of a KRW 20m paper account, and stops all new entries for good once the account is KRW 1m (5%) below its start or peak. Run with the frozen engine on adjusted prices ([app_backtest_adjusted.py](app_backtest_adjusted.py)):
 
 | KRW 20m paper account, total return | 2010-04-01 to 2019-12-30 | 2019-12-23 to 2025-09-30 (the engine starts 5 sessions before the holdout) |
 | --- | ---: | ---: |
-| As built | −4.0% as reported, −3.9% corrected (93 trades in ten years) | +18.6% as reported, **+3.5% corrected**; new entries stopped on 2021-08-17 |
-| Loss halt switched off | −4.0% (the halt was never hit) | +9.0% as reported, **−4.4% corrected** (606 trades) |
+| As built | −2.2% (95 trades in ten years) | **+6.7%** (235 trades); the loss limit was reached on 2021-08-10 and new entries stopped |
+| Loss halt switched off | −2.2% (the halt was never hit) | **+4.3%** (596 trades), +0.7% a year, maximum drawdown −7.2% |
+| Prices as traded (the app's engine before 2026-11-25) | −4.0% | +18.6% as built, +9.0% without the halt |
 
-**A defect in the app's engine.** It uses prices as traded, not adjusted. Over a 10-for-1 share consolidation (이엔코퍼레이션, March 2021) it saw the price go from 1,225 to 10,598 KRW and booked a KRW 3.17m gain on 339 shares that, after the consolidation, were worth less than they cost. Splits and bonus issues do the opposite (알테오젠 2-for-1, 제우스 3-for-1 booked as large losses). "Corrected" recomputes the trades that spanned a corporate action with adjusted exit prices ([app_corporate_actions.py](app_corporate_actions.py), `results/app_corporate_action_check.json`). It is approximate: stops during those trades still followed the unadjusted path, and the as-built halt date depended on the false gain.
+**A defect in the app's engine, now fixed.** Until 2026-11-25 the engine used prices as traded, not adjusted. Over a 10-for-1 share consolidation (이엔코퍼레이션, March 2021) it saw the price go from 1,225 to 10,598 KRW and booked a KRW 3.17m gain on 339 shares that, after the consolidation, were worth less than they cost. Splits and bonus issues do the opposite (알테오젠 2-for-1, 제우스 3-for-1 booked as large losses). The app now puts earlier bars in today's share units, using KRX's base price, before every backtest. The figures above apply the same adjustment to the same frozen engine.
 
-With the defect removed, the app's complete rules lose money in 2010-2019 and, without the loss halt, in 2020-2025. As built, the halt stopped new entries in August 2021 and the account ended 3.5% up over the holdout, from about 20 months of trading. The small deployment (at most a quarter of the account) keeps results small in won, not the strategy good.
+**Why the first correction was off.** On 2026-11-24 the defect was corrected approximately, by re-pricing only the exits of the trades that spanned an event ([app_corporate_actions.py](app_corporate_actions.py): −3.9% in 2010-2019; +3.5% as built and −4.4% without the halt in 2020-2025). Adjusting changes which trades happen, so the full rerun differs. Without the halt in 2020-2025 the gap is KRW 1.74m ([app_adjustment_diff.py](app_adjustment_diff.py), `results/app_adjustment_diff.json`):
+
+| Where the KRW 1.74m comes from (2020-2025, no halt) | KRW thousand |
+| --- | ---: |
+| Trades that spanned an event, now held on continuous prices | +135 |
+| Trades within 60 sessions after an event. The rules skip a stock for 60 sessions after an open more than 30% away from the previous close, and an unadjusted split or consolidation looks like one | +586 |
+| Trades in stocks with an event elsewhere in the period | +258 |
+| Trades in stocks with no event at all: different trades fill the six position slots once a few trades change | +760 |
+
+The last line matters most. Stocks with no corporate action in the period moved the result by 3.8 points of the account, only because the slots filled differently. Account-level figures from this engine move by several points on small changes, so +4.3% over six years is best read as close to zero.
+
+With the defect removed, the complete rules lose 2.2% over 2010-2019 and gain 4.3% over 2020-2025 without the halt (+0.7% a year). As built, the halt stopped new entries in August 2021 and the account ended 6.7% up, from about 20 months of trading. The small deployment (at most a quarter of the account) keeps results small in won, not the strategy good.
 
 ## Reading the results
 
 - The trend rules add something over buying all liquid stocks equally (both periods, both versions), which is consistent with the equal-weight pool being dragged down by many falling small caps. They do not beat the cap-weighted index in the holdout.
 - The market filter lowers volatility and drawdowns (C1 vs. C2 in both periods) but on its own (C3) it loses money: switching in and out of the whole market at this signal costs more than it saves.
 - Textbook momentum did not work in Korea over these years, and 1-month reversal lost heavily after costs. Low volatility was close to zero, then positive.
-- The app's own trading mechanics (stops, sizing, the loss halt) do not rescue the rules: corrected for a price-adjustment defect in its engine, they lose money in 2010-2019 and, without the halt, in 2020-2025; as built they stopped trading in August 2021 at +3.5%.
+- The app's own trading mechanics (stops, sizing, the loss halt) do not rescue the rules: on adjusted prices they lose 2.2% over 2010-2019 and gain 4.3% over 2020-2025 without the halt (+0.7% a year); as built they stopped new entries in August 2021 and ended at +6.7%.
 - Nothing here supports trading the rules with real money.
 
 ## What went wrong along the way (kept on record)
@@ -115,7 +127,7 @@ With the defect removed, the app's complete rules lose money in 2010-2019 and, w
 - **Before the protocol stamp**, a separate reviewer read the code. Fixed: halted or delisted holdings were being sold at their last pre-halt price; a sleeve put all its cash into the survivors when some picks could not be bought; cached features did not follow rule changes; nothing stopped a period being re-run; a zero final close could zero a price history; gross benchmarks were not labelled.
 - **After the first selection run, before the holdout**, the KOSPI-like benchmark showed 98% annual volatility and +17.9% a year, impossible for a flat decade. Cause: 218 rows where KRX's base price was not adjusted after a consolidation or re-listing (one placeholder base of 1 KRW gave +6,699,900% in a day; `results/data_defect.json`). Fix: a rise above the +30% daily limit cuts the series (the stock continues as a new code); falls are kept as real losses. The selection was re-run; the pick did not change and no candidate's return, volatility, Sharpe or drawdown moved by more than 0.00002. The benchmarks changed: B2 and B3 materially, B1 in the fourth decimal. The first run is kept in `results/selection_run1.json`.
 - The app's own engine stops all new entries after a KRW 1m (5%) loss; on a long history that rule decides the outcome, so it is reported with and without that rule.
-- **The app's engine books false gains and losses across share consolidations and splits** because it uses unadjusted prices; found here when one trade (a 10-for-1 consolidation) produced 85% of the as-built holdout profit. The study's own engines use adjusted prices and are not affected.
+- **The app's engine booked false gains and losses across share consolidations and splits** because it used unadjusted prices; found here when one trade (a 10-for-1 consolidation) produced 85% of the as-built holdout profit. Fixed in the app on 2026-11-25. A first, approximate correction that re-priced only the affected exits was off by 3 to 9 points in 2020-2025; the full rerun on adjusted prices replaces it. The study's own engines use adjusted prices and are not affected.
 
 ## Limitations
 
@@ -124,6 +136,7 @@ With the defect removed, the app's complete rules lose money in 2010-2019 and, w
 - Sharpe ratios use a zero risk-free rate, so time in cash (C1, C3) is not charged for.
 - The Deflated Sharpe Ratio assumes independent daily returns; the overlapping 20-day holdings of C1 and C2 make returns autocorrelated, so it overstates confidence. Six trials understate the search, since the rules themselves were tuned on the design period.
 - C1 and C2 skip stocks whose next open is more than 3% from the signal close (the app's rule), which assumes buying right after the opening auction at that price.
+- The app-engine figures use prices in today's share units, so before a later split share counts are rounded at the rescaled price, not the price then (in one 2023 trade a share then cost more than the KRW 1.25m position cap).
 - One market, 15 years.
 
 ## Timeline
@@ -136,6 +149,7 @@ With the defect removed, the app's complete rules lose money in 2010-2019 and, w
 | Data fix, selection re-run | 2026-11-24 09:52:53 | `results/selection.json` |
 | Pick and selection results fixed | 2026-11-24 09:53:30 | `stamps/PICK.*` (FreeTSA, DigiCert); the protocol text as stamped then is `stamps/PICK_PROTOCOL.md` |
 | Holdout computed | 2026-11-24 09:53:50 | `results/holdout.json` (`computed_at`) |
+| App rules re-run on adjusted prices (after the app's engine was fixed) | 2026-11-25 01:20 and 01:41 | `results/app_adjusted_selection.json`, `app_adjusted_holdout.json` |
 
 ## Reproduce
 
@@ -145,6 +159,8 @@ python3 study/build_prices.py
 python3 study/check_data.py
 python3 study/test_rules.py && python3 study/test_backtest.py
 python3 study/candidates.py selection   # then holdout, design (each runs once)
-python3 study/app_backtest.py selection # then holdout
+python3 study/app_backtest.py selection # then holdout (prices as traded)
+python3 study/app_backtest_adjusted.py selection # then holdout
+python3 study/app_adjustment_diff.py raw && python3 study/app_adjustment_diff.py adjusted && python3 study/app_adjustment_diff.py compare
 python3 study/make_figures.py
 ```

@@ -1,0 +1,20 @@
+{
+ "file": "PREREGISTRATION_ADDENDUM.md",
+ "sha256": "9e64dcf53a88d3c15bf0669fc5bd39a793ee6b2f312f8fc2992c0db8f1fc489a",
+ "stamped": {
+  "freetsa": {
+   "file": "PREREGISTRATION_ADDENDUM.freetsa.tsr",
+   "granted": true,
+   "imprint_matches": true,
+   "time": "2026-11-25T01:43:50Z"
+  },
+  "digicert": {
+   "file": "PREREGISTRATION_ADDENDUM.digicert.tsr",
+   "granted": true,
+   "imprint_matches": true,
+   "time": "2026-11-25T01:43:51Z",
+   "chain_verified": true
+  }
+ },
+ "note": "Clarifies how PREREGISTRATION.md returns are measured (adjusted prices); stamped before any horizon closed."
+}

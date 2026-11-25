@@ -84,12 +84,13 @@ The filter has been off since mid-October 2026 (last open on the 2026-10-12 clos
 
 ## Evaluation
 
-Summary of [PREREGISTRATION.md](PREREGISTRATION.md), fixed before the first record.
+Summary of [PREREGISTRATION.md](PREREGISTRATION.md), fixed before the first record, and its [addendum](PREREGISTRATION_ADDENDUM.md).
 
 | Item | Rule |
 | --- | --- |
 | Entry | Open of the first KRX session after the record's `created_at` (not the `as_of` close) |
 | Horizons | 5, 10 and 20 sessions, close vs. entry |
+| Prices | Adjusted for splits, bonus issues and consolidations (addendum, stamped 2026-11-25 before any horizon ended); signals stay as the frozen rule computed them |
 | Costs | 0.6% round trip (0.3% each way) |
 | Benchmark | Equal-weight KRX stocks with 20-day average traded value ≥ KRW 1 billion, same entry day |
 | Statistics | Mean and median excess return, hit rate, stock-days, block bootstrap by date |
@@ -130,7 +131,7 @@ The forward record takes years. A historical test answers part of the question n
 | Equal weight of the same liquid stocks | −3.1% | +0.4% |
 | KOSPI-like index, before costs | +1.0% | +8.3% |
 
-The app's complete trading rules (stops, position sizing, loss halt), once a price-adjustment defect in the app's own engine is corrected: −3.9% over 2010-2019; over 2020-2025 −4.4% without the loss halt, or +3.5% as built, which stopped trading in August 2021.
+The app's complete trading rules (stops, position sizing, loss halt) on a KRW 20m paper account, on adjusted prices: −2.2% over 2010-2019; over 2020-2025 +4.3% without the loss halt, or +6.7% as built, which stopped new entries in August 2021. Until 2026-11-25 the app's own engine did not adjust for splits and consolidations and showed +18.6% for the same holdout run.
 
 **Verdict: no reliable edge after costs.** The rules beat an equal-weight portfolio of the same stocks, but every 90% interval includes zero, the Deflated Sharpe Ratio is 0.36, the pick trails the KOSPI-like index in the holdout, and at 0.5% cost each way its return falls to +0.7% a year in 2011-2019 and −0.6% in 2020-2025. Standard 12-1 momentum and 1-month reversal lost money in both periods. The protocol and the pick were timestamped before the holdout was computed.
 
@@ -175,7 +176,7 @@ openssl ts -verify -digest <sha256> -sha256 -in stamps/2026-11-23.freetsa.tsr \
   -CAfile cacert.pem -untrusted tsa.crt                    # FreeTSA certificates: freetsa.org/files/
 ```
 
-Checks run so far (by the author, 2026-11-23 and 11-24; no independent review yet):
+Checks run so far (by the author, 2026-11-23 to 11-25; no independent review yet):
 
 | Check | Result |
 | --- | --- |
@@ -186,6 +187,7 @@ Checks run so far (by the author, 2026-11-23 and 11-24; no independent review ye
 | Record rebuilt on a fresh price DB downloaded from KRX | same `as_of`, market context, 17 `price_eligible` stocks and LLM targets |
 | Dry run without LLM calls vs. the 2026-11-24 record | same `as_of`, counts and LLM targets |
 | Retry logic on 5 simulated answers (rejected then valid, rejected twice, valid, network error, refusal) | all as expected |
+| Addendum hash vs. both timestamp replies (2026-11-25) | match; 10:43:50 KST (FreeTSA), 10:43:51 (DigiCert), before any horizon ended |
 
 ## Limitations
 
@@ -193,11 +195,17 @@ Checks run so far (by the author, 2026-11-23 and 11-24; no independent review ye
 - The news input is search-result titles and summaries, not full articles.
 - One market (KRX).
 - The record started in a weak market; the strategy's buy list has been empty throughout.
-- The evaluation code is not written yet. It will follow PREREGISTRATION.md.
+- The frozen rule computes its signals on prices as traded, so a split or consolidation inside a stock's look-back window can move its rank. Kept as recorded: the record is of the rule as frozen.
+- The evaluation code is not written yet. It will follow PREREGISTRATION.md and its addendum.
 
 ## Changelog
 
-Only the recorder has changed since the first record. The strategy, LLM targets and evaluation have not.
+Since the first record the recorder has changed and the evaluation has one clarification (how returns are measured). The strategy and LLM targets have not changed.
+
+### 2026-11-25
+
+- Addendum to the evaluation: horizon returns are measured on prices adjusted for splits, bonus issues and consolidations. Stamped before any horizon ended.
+- Historical test: the app's complete trading rules re-run on adjusted prices, after the same defect was fixed in the app.
 
 ### 2026-11-24
 
@@ -219,6 +227,7 @@ frozen/                 strategy code used for the record; SHA-256 per file in F
 records/                one JSON per trading day
 stamps/                 RFC 3161 queries, replies and per-day summaries
 PREREGISTRATION.md      evaluation as stamped before the first record (.json: hash and timestamps)
+PREREGISTRATION_ADDENDUM.md   adjusted prices for returns, stamped 2026-11-25 (.json: hash and timestamps)
 docs/make_figures.py    README figures, from the records and the local price DB
 study/                  historical test 2010-2025: protocol, code, stamps, results (study/REPORT.md)
 docs/images/            figures, light and dark

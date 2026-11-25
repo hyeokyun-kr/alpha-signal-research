@@ -1,0 +1,53 @@
+{
+ "period": "holdout",
+ "data": [
+  "2019-09-25",
+  "2025-09-30"
+ ],
+ "rows": 3616983,
+ "adjusted": true,
+ "as_built": {
+  "start": "2019-12-23",
+  "end": "2025-09-30",
+  "days": 1419,
+  "total_return": 0.06722235175142499,
+  "cagr": 0.011620882465873228,
+  "max_drawdown": -0.04589999408223977,
+  "closed_trades": 235,
+  "win_rate": 0.3191489361702128,
+  "profit_factor": 1.4238592309348201,
+  "attribution": {
+   "net_pnl": 1344447.0350284986,
+   "realized_net": 1344447.0350285089,
+   "unrealized_after_entry_cost": -1.0244548320770264e-08,
+   "assumed_costs": 547255.2122263794,
+   "price_fx_pnl_before_costs": 1891702.247254878
+  },
+  "halted": true,
+  "first_day_loss_reached_1m": "2021-08-10",
+  "trades_spanning_corporate_action": 4,
+  "pnl_of_those_trades": 267440.2926921194
+ },
+ "no_halt": {
+  "start": "2019-12-23",
+  "end": "2025-09-30",
+  "days": 1419,
+  "total_return": 0.04270059417370908,
+  "cagr": 0.0074533942649379625,
+  "max_drawdown": -0.07172275522119687,
+  "closed_trades": 596,
+  "win_rate": 0.2902684563758389,
+  "profit_factor": 1.1060011127659588,
+  "attribution": {
+   "net_pnl": 854011.8834741823,
+   "realized_net": 856422.0534742153,
+   "unrealized_after_entry_cost": -2410.1700000329874,
+   "assumed_costs": 1397137.6856610263,
+   "price_fx_pnl_before_costs": 2251149.5691352086
+  },
+  "halted": false,
+  "first_day_loss_reached_1m": "2021-08-10",
+  "trades_spanning_corporate_action": 7,
+  "pnl_of_those_trades": 243649.13960429814
+ }
+}
