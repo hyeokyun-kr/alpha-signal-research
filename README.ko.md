@@ -84,12 +84,12 @@ KRX 거래일마다 한 번, 직전 거래일 자료가 공개된 뒤 실행합�
 
 ## 평가
 
-첫 기록 전에 [PREREGISTRATION.md](PREREGISTRATION.md)에 정한 내용과 [보충](PREREGISTRATION_ADDENDUM.md)의 요약입니다.
+첫 기록 전에 [PREREGISTRATION.md](PREREGISTRATION.md)에 정한 내용과 [보충](PREREGISTRATION_ADDENDUM.md)의 요약입니다. 채점 코드와 세부 규칙은 [evaluation/](evaluation/EVALUATION.md)에 있고, 평가 기간이 하나도 끝나기 전에 도장을 받았습니다.
 
 | 항목 | 기준 |
 | --- | --- |
 | 진입 | 기록 `created_at` 이후 첫 KRX 거래일 시가(`as_of` 종가 아님) |
-| 기간 | 5·10·20거래일, 진입가 대비 종가 |
+| 기간 | 5·10·20거래일, 진입가 대비 종가. 주 평가 기간은 5거래일 |
 | 가격 | 액면분할·무상증자·병합을 반영한 수정주가(보충 문서, 첫 평가 기간이 끝나기 전 2026-11-25 도장). 신호는 고정된 규칙이 계산한 그대로 |
 | 비용 | 왕복 0.6%(편도 0.3%) |
 | 기준 수익률 | 같은 진입일, 20일 평균 거래대금 10억 원 이상 KRX 종목 동일가중 |
@@ -176,7 +176,7 @@ openssl ts -verify -digest <sha256> -sha256 -in stamps/2026-11-23.freetsa.tsr \
   -CAfile cacert.pem -untrusted tsa.crt                    # FreeTSA 인증서: freetsa.org/files/
 ```
 
-지금까지 한 확인(작성자, 2026-11-23~25, 독립 검토는 아직 없음):
+지금까지 한 확인(작성자, 2026-11-23~26, 독립 검토는 아직 없음):
 
 | 확인 | 결과 |
 | --- | --- |
@@ -188,6 +188,7 @@ openssl ts -verify -digest <sha256> -sha256 -in stamps/2026-11-23.freetsa.tsr \
 | LLM 호출 없는 시험 실행과 2026-11-24 기록 | `as_of`, 개수, LLM 대상 같음 |
 | 재시도 로직, 가짜 답 5가지(거부 후 정상, 두 번 거부, 정상, 네트워크 오류, 답변 거절) | 모두 예상대로 |
 | 보충 문서 해시와 두 도장 응답(2026-11-25) | 일치, 10:43:50 KST(FreeTSA)·10:43:51(DigiCert), 평가 기간이 하나도 끝나기 전 |
+| 평가 코드: 파일 해시와 `stamps/EVALUATION.json`, 그 해시와 두 도장 응답(2026-11-26) | 파일 5개·응답 2개 모두 일치, 09:58:34 KST, 첫 청산(2026-11-30 종가) 전 |
 
 ## 한계
 
@@ -196,11 +197,15 @@ openssl ts -verify -digest <sha256> -sha256 -in stamps/2026-11-23.freetsa.tsr \
 - 시장은 한국(KRX) 하나입니다.
 - 약세장에서 기록을 시작했고, 전략의 매수 목록은 지금까지 계속 비어 있습니다.
 - 고정된 규칙은 신호를 실제 거래 가격으로 계산하므로, 신호 계산 기간 안에 액면분할·병합이 있었던 종목은 순위가 틀어질 수 있습니다. 기록은 고정된 규칙 그대로의 기록이라 고치지 않습니다.
-- 평가 코드는 아직 없습니다. PREREGISTRATION.md와 보충 문서대로 만듭니다.
+- 구간은 기록일을 묶음으로 다시 뽑는 부트스트랩으로 구합니다. 묶음 수가 적으면 구간이 실제보다 좁습니다(2026년 자료 점검에서 0을 벗어나는 비율이 10%가 아니라 약 12~18%, `evaluation/calibrate.py`). 그래서 5거래일을 주 평가 기간으로 하고 10·20거래일은 보조로 봅니다.
 
 ## 변경 이력
 
 첫 기록 이후 기록기가 바뀌었고, 평가 방법에는 보충이 하나 있습니다(수익률을 어떤 가격으로 재는지). 전략과 LLM 대상은 그대로입니다.
+
+### 2026-11-26
+
+- 평가 코드(`evaluation/`): 채점 규칙, 시험 34개, 구간 점검. 두 번 검토한 뒤 평가 기간이 하나도 끝나기 전에 도장. 아직 채점된 것은 없음.
 
 ### 2026-11-25
 
@@ -229,6 +234,7 @@ stamps/                 RFC 3161 요청·응답 파일과 날짜별 요약
 PREREGISTRATION.md      첫 기록 전에 도장을 받은 평가 방법(.json: 해시와 도장)
 PREREGISTRATION_ADDENDUM.md   수익률은 수정주가로(2026-11-25 도장, .json: 해시와 도장)
 docs/make_figures.py    README 그림(기록과 로컬 가격 DB에서 계산)
+evaluation/             채점 코드, 규칙(EVALUATION.md), 시험. 결과는 evaluation/results/
 study/                  과거 자료 검증 2010~2025: 검증 방법, 코드, 도장, 결과(study/REPORT.md)
 docs/images/            그림, 라이트·다크
 README.md               영문 README

@@ -84,12 +84,12 @@ The filter has been off since mid-October 2026 (last open on the 2026-10-12 clos
 
 ## Evaluation
 
-Summary of [PREREGISTRATION.md](PREREGISTRATION.md), fixed before the first record, and its [addendum](PREREGISTRATION_ADDENDUM.md).
+Summary of [PREREGISTRATION.md](PREREGISTRATION.md), fixed before the first record, and its [addendum](PREREGISTRATION_ADDENDUM.md). The scoring code and its exact rules are in [evaluation/](evaluation/EVALUATION.md), timestamped before any horizon ended.
 
 | Item | Rule |
 | --- | --- |
 | Entry | Open of the first KRX session after the record's `created_at` (not the `as_of` close) |
-| Horizons | 5, 10 and 20 sessions, close vs. entry |
+| Horizons | 5, 10 and 20 sessions, close vs. entry; 5 is the primary horizon |
 | Prices | Adjusted for splits, bonus issues and consolidations (addendum, stamped 2026-11-25 before any horizon ended); signals stay as the frozen rule computed them |
 | Costs | 0.6% round trip (0.3% each way) |
 | Benchmark | Equal-weight KRX stocks with 20-day average traded value ≥ KRW 1 billion, same entry day |
@@ -176,7 +176,7 @@ openssl ts -verify -digest <sha256> -sha256 -in stamps/2026-11-23.freetsa.tsr \
   -CAfile cacert.pem -untrusted tsa.crt                    # FreeTSA certificates: freetsa.org/files/
 ```
 
-Checks run so far (by the author, 2026-11-23 to 11-25; no independent review yet):
+Checks run so far (by the author, 2026-11-23 to 11-26; no independent review yet):
 
 | Check | Result |
 | --- | --- |
@@ -188,6 +188,7 @@ Checks run so far (by the author, 2026-11-23 to 11-25; no independent review yet
 | Dry run without LLM calls vs. the 2026-11-24 record | same `as_of`, counts and LLM targets |
 | Retry logic on 5 simulated answers (rejected then valid, rejected twice, valid, network error, refusal) | all as expected |
 | Addendum hash vs. both timestamp replies (2026-11-25) | match; 10:43:50 KST (FreeTSA), 10:43:51 (DigiCert), before any horizon ended |
+| Evaluation code: file hashes vs. `stamps/EVALUATION.json`, its hash vs. both replies (2026-11-26) | 5 of 5 files and both replies match; 09:58:34 KST, before the first exit (close of 2026-11-30) |
 
 ## Limitations
 
@@ -196,11 +197,15 @@ Checks run so far (by the author, 2026-11-23 to 11-25; no independent review yet
 - One market (KRX).
 - The record started in a weak market; the strategy's buy list has been empty throughout.
 - The frozen rule computes its signals on prices as traded, so a split or consolidation inside a stock's look-back window can move its rank. Kept as recorded: the record is of the rule as frozen.
-- The evaluation code is not written yet. It will follow PREREGISTRATION.md and its addendum.
+- Intervals come from a block bootstrap over record days. With few blocks they are too narrow (about 12-18% false exclusions of zero instead of 10% in a check on 2026 data, `evaluation/calibrate.py`), so 5 sessions is the primary horizon and 10 and 20 are supporting.
 
 ## Changelog
 
 Since the first record the recorder has changed and the evaluation has one clarification (how returns are measured). The strategy and LLM targets have not changed.
+
+### 2026-11-26
+
+- Evaluation code (`evaluation/`): scoring rules, 34 tests and an interval check, reviewed twice and timestamped before any horizon ended. Nothing is scored yet.
 
 ### 2026-11-25
 
@@ -229,6 +234,7 @@ stamps/                 RFC 3161 queries, replies and per-day summaries
 PREREGISTRATION.md      evaluation as stamped before the first record (.json: hash and timestamps)
 PREREGISTRATION_ADDENDUM.md   adjusted prices for returns, stamped 2026-11-25 (.json: hash and timestamps)
 docs/make_figures.py    README figures, from the records and the local price DB
+evaluation/             scoring code, rules (EVALUATION.md), tests; results in evaluation/results/
 study/                  historical test 2010-2025: protocol, code, stamps, results (study/REPORT.md)
 docs/images/            figures, light and dark
 README.ko.md            Korean README

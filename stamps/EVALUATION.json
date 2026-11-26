@@ -1,0 +1,12 @@
+{
+ "name": "EVALUATION",
+ "created_at": "2026-11-26T00:58:33+00:00",
+ "note": "Scoring code and rules for the forward record, fixed before any horizon ended (first exit: close of 2026-11-30).",
+ "sha256": {
+  "evaluation/EVALUATION.md": "705e71c879cd05588081a6aca4786d0e0c2a04fbf2ee381e96cfcc9451471d50",
+  "evaluation/evaluate.py": "99e83a14c94ae3c565ec0a34ae87fe726ebdb3f198c531c7120b9c83369509c5",
+  "evaluation/test_evaluate.py": "5d546dec06bf928abfa42ce8a8b6c130862b4029936fa4df2a6b99a8116926df",
+  "evaluation/calibrate.py": "b2a2f275caf3c7cb0182385a2380c1dd60bd9d35d378b6f418c81c31c9914eee",
+  "study/fetch_krx.py": "ebf45d5bd24ade0741f1f951a80dd6ee1f6aad5709a78d68dd3a402c91c33ae3"
+ }
+}

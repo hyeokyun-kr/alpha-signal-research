@@ -1,0 +1,19 @@
+{
+ "manifest": "EVALUATION.json",
+ "sha256": "02370f07034ebd6ae354f520d2eff4357adb761c5f6407a321a142560477cff9",
+ "stamped": {
+  "freetsa": {
+   "file": "EVALUATION.freetsa.tsr",
+   "granted": true,
+   "imprint_matches": true,
+   "time": "2026-11-26T00:58:34Z"
+  },
+  "digicert": {
+   "file": "EVALUATION.digicert.tsr",
+   "granted": true,
+   "imprint_matches": true,
+   "time": "2026-11-26T00:58:35Z",
+   "chain_verified": true
+  }
+ }
+}
