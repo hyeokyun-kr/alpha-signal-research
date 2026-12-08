@@ -203,6 +203,10 @@ Checks run so far (by the author, 2026-11-23 to 11-26; no independent review yet
 
 Since the first record the recorder has changed and the evaluation has one clarification (how returns are measured). The strategy and LLM targets have not changed.
 
+### 2026-12-08
+
+- Claude answers are missing from the 8 records of 2026-11-27 to 2026-12-08: every call failed with HTTP 401 because the API key the recorder reads was no longer valid. The GPT side ran normally. The key was replaced on 2026-12-08, after that day's record; the recorder, the strategy and the LLM targets are unchanged. The records stay as they are. Under the evaluation rules a failed answer contributes nothing, so the Claude and `both_` groups have 8 fewer days than the GPT groups.
+
 ### 2026-11-26
 
 - Evaluation code (`evaluation/`): scoring rules, 34 tests and an interval check, reviewed twice and timestamped before any horizon ended. Nothing is scored yet.
