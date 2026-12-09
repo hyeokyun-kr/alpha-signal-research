@@ -2,7 +2,7 @@
 
 A forward test of a rule-based Korean equity strategy and two LLM reviewers. Every KRX trading day the ledger records what the rules and the models said before prices move, and proves the time of each record with RFC 3161 timestamps from two independent authorities.
 
-Status: recording since 2026-11-23, private until release (planned May 2027). The evaluation was fixed and timestamped before the first record ([PREREGISTRATION.md](PREREGISTRATION.md)).
+Status: recording since 2026-11-23, public since 2026-12-09. Evaluation results are planned for May 2027. The evaluation was fixed and timestamped before the first record ([PREREGISTRATION.md](PREREGISTRATION.md)).
 
 한국어: [README.ko.md](README.ko.md)
 
@@ -202,6 +202,10 @@ Checks run so far (by the author, 2026-11-23 to 11-26; no independent review yet
 ## Changelog
 
 Since the first record the recorder has changed and the evaluation has one clarification (how returns are measured). The strategy and LLM targets have not changed.
+
+### 2026-12-09
+
+- The repository is public (planned for May 2027). Before release the author e-mail of two commits (2026-11-25 and 11-26) was changed to the GitHub noreply address, which rewrote those commits and the ones after them. File contents and commit dates are unchanged, and the timestamps cover each file's SHA-256, not commit ids. The recorder, the strategy, the LLM targets and the evaluation rules are unchanged.
 
 ### 2026-12-08
 
