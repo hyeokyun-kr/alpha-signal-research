@@ -1,0 +1,16 @@
+{
+ "record": "2026-12-10.json",
+ "sha256": "dc758084a7a0e3d328a55f08a4167ece56933b2a0c5992bfe67bc9d31afcb227",
+ "stamped": {
+  "freetsa": {
+   "error": "HTTPError: HTTP Error 500: Internal Server Error"
+  },
+  "digicert": {
+   "file": "2026-12-10.digicert.tsr",
+   "granted": true,
+   "imprint_matches": true,
+   "time": "2026-12-10T02:13:34Z",
+   "chain_verified": true
+  }
+ }
+}
