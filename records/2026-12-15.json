@@ -1,0 +1,3239 @@
+{
+ "record_version": "forward-record-v1-2026-11-23",
+ "created_at": "2026-12-15T09:10:09+09:00",
+ "created_at_utc": "2026-12-15T00:10:09+00:00",
+ "run_day": "2026-12-15",
+ "runner": "d53d3b7d",
+ "as_of": "2026-12-14",
+ "expected_last_session": "2026-12-14",
+ "evaluation_rule": "Outcomes start at the OPEN of the first KRX session after created_at (not the as_of close), so nothing that moved prices before the record counts.",
+ "strategy": {
+  "engine": "ai-dual-2026-11-02",
+  "research": "risk-v2-4w-research-2026-10-27",
+  "news": "news-review-v1-2026-10-27",
+  "planner": "stock-plan-5-10-4w-2026-10-28",
+  "policy": {
+   "initial_capital": 20000000,
+   "deployment_cap": 5000000,
+   "market_cap": 2500000,
+   "position_cap": 1250000,
+   "trade_risk": 50000,
+   "portfolio_risk": 300000,
+   "pause_loss": 1000000,
+   "stop_loss": 1500000,
+   "loss_tolerance": 2000000,
+   "cost_rate": 0.003,
+   "max_positions": 6,
+   "max_age_days": 7,
+   "max_holding_sessions": 20,
+   "max_holding_calendar_days": 28,
+   "strategy_version": "trend-v1-4w",
+   "investment_goal": "per_trade_5_to_10_percent",
+   "take_profit_targets": [
+    0.05,
+    0.1
+   ],
+   "plan_min_net_reward_risk": 0.8
+  },
+  "rules": {
+   "minimum_market_sample": 100,
+   "minimum_above_ma60_fraction": 0.5,
+   "minimum_market_median_momentum20": 0.0,
+   "maximum_extension_atr": 2.0,
+   "maximum_absolute_open_gap": 0.03,
+   "loss_cooldown_sessions": 5,
+   "review_gap_threshold": 0.3
+  },
+  "frozen_sha256": {
+   "broker_quotes.py": "33e33da9dccea207aa0a144d2bb9a3ed0410b7e4a46789553ee1814096769b85",
+   "core.py": "b562ddacbc570f61963b3b47d374ff043eb555ae7e57d8b157c989eb287fd3a1",
+   "daily_sync.py": "3f67f06ef6e71465865ff0fd7207e107414a5a9f9fc9e9318ca3a11f1ec0af3e",
+   "market_analysis.py": "a19421dbafaa3af2d44e9db4ac72de009c401abb9a4b14a221d561c435bb8fb2",
+   "policy.json": "8e6eebadaa3f4ab9cf03e9f67b3e6f2a7e78849932f60cbe3e362402ff48d61f",
+   "providers.py": "110f2224708ca0b73d014272b2b312508f6f460158ed65fe60bb101f7e59cf86",
+   "research.py": "03c5520c2f28566526baf4905497a3c223d3bf6b62337072a0ffa482f27920ab",
+   "securities.py": "e4bfcffce921d5bd3d96ffd5bdb27eed3769ad13b029a67b59a1fd7969639887",
+   "trade_planner.py": "39dddd7aa377fb71e73775cb91732002b4828ed0eeabb9f75622842ad3e89c22"
+  }
+ },
+ "data": {
+  "source": "KRX OPEN API · 원시 일봉",
+  "bars": 756372,
+  "symbols_with_signal": 2749,
+  "sync_added": [
+   "2026-12-14"
+  ],
+  "sync_empty": []
+ },
+ "market_context": {
+  "2026-12-15": {
+   "KR": {
+    "as_of": "2026-12-14",
+    "sample": 830,
+    "above_ma60_fraction": 0.504819,
+    "median_momentum20": 0.090047,
+    "allow_entries": true
+   }
+  }
+ },
+ "counts": {
+  "price_eligible": 52,
+  "entries_after_market_rule": 52,
+  "watchlist": 4,
+  "llm_targets": 5
+ },
+ "llm_targets": {
+  "rule": "top 5 stocks with price_eligible=True by frozen rank order; if none, market-only review",
+  "symbols": [
+   "000400",
+   "093320",
+   "489460",
+   "068270",
+   "002320"
+  ]
+ },
+ "entries_after_market_rule": [
+  {
+   "market": "KR",
+   "symbol": "000400",
+   "name": "롯데손해보험",
+   "date": "2026-12-14",
+   "close": 2650.0,
+   "ma20": 2595.5,
+   "ma60": 2425.916667,
+   "momentum20": 0.053678,
+   "momentum60": 0.295844,
+   "atr14": 46.785714,
+   "stop_pct": 0.04,
+   "avg_value20": 2039536776.5,
+   "rank_value": 11.270316,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "093320",
+   "name": "케이아이엔엑스",
+   "date": "2026-12-14",
+   "close": 175000.0,
+   "ma20": 173300.0,
+   "ma60": 155821.666667,
+   "momentum20": 0.005747,
+   "momentum60": 0.243781,
+   "atr14": 2307.142857,
+   "stop_pct": 0.04,
+   "avg_value20": 1361773180.0,
+   "rank_value": 11.269052,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "489460",
+   "name": "바이오비쥬",
+   "date": "2026-12-14",
+   "close": 18830.0,
+   "ma20": 17404.0,
+   "ma60": 14257.5,
+   "momentum20": 0.255333,
+   "momentum60": 0.647419,
+   "atr14": 895.0,
+   "stop_pct": 0.095061,
+   "avg_value20": 1986896546.0,
+   "rank_value": 10.321465,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "068270",
+   "name": "셀트리온",
+   "date": "2026-12-14",
+   "close": 226500.0,
+   "ma20": 217000.0,
+   "ma60": 199565.0,
+   "momentum20": 0.055944,
+   "momentum60": 0.276056,
+   "atr14": 6964.285714,
+   "stop_pct": 0.061495,
+   "avg_value20": 107217801600.0,
+   "rank_value": 6.11471,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "002320",
+   "name": "한진",
+   "date": "2026-12-14",
+   "close": 20550.0,
+   "ma20": 20494.5,
+   "ma60": 17956.833333,
+   "momentum20": 0.108414,
+   "momentum60": 0.412371,
+   "atr14": 1080.0,
+   "stop_pct": 0.105109,
+   "avg_value20": 4248522037.0,
+   "rank_value": 5.533057,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "086450",
+   "name": "동국제약",
+   "date": "2026-12-14",
+   "close": 28100.0,
+   "ma20": 26102.5,
+   "ma60": 24207.5,
+   "momentum20": 0.219089,
+   "momentum60": 0.384236,
+   "atr14": 1632.142857,
+   "stop_pct": 0.116167,
+   "avg_value20": 16648205547.5,
+   "rank_value": 5.477943,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "058850",
+   "name": "KTcs",
+   "date": "2026-12-14",
+   "close": 2515.0,
+   "ma20": 2361.25,
+   "ma60": 2205.916667,
+   "momentum20": 0.10793,
+   "momentum60": 0.177986,
+   "atr14": 78.571429,
+   "stop_pct": 0.062482,
+   "avg_value20": 2012695511.0,
+   "rank_value": 4.800191,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "053030",
+   "name": "바이넥스",
+   "date": "2026-12-14",
+   "close": 8150.0,
+   "ma20": 7655.0,
+   "ma60": 6678.0,
+   "momentum20": 0.22006,
+   "momentum60": 0.277429,
+   "atr14": 444.285714,
+   "stop_pct": 0.109027,
+   "avg_value20": 1196033322.5,
+   "rank_value": 4.668224,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "215200",
+   "name": "메가스터디교육",
+   "date": "2026-12-14",
+   "close": 42550.0,
+   "ma20": 41075.0,
+   "ma60": 39223.333333,
+   "momentum20": 0.040342,
+   "momentum60": 0.22446,
+   "atr14": 1457.142857,
+   "stop_pct": 0.068491,
+   "avg_value20": 1320701317.5,
+   "rank_value": 4.403893,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "145720",
+   "name": "덴티움",
+   "date": "2026-12-14",
+   "close": 44700.0,
+   "ma20": 42082.5,
+   "ma60": 39865.0,
+   "momentum20": 0.150579,
+   "momentum60": 0.198391,
+   "atr14": 1882.142857,
+   "stop_pct": 0.084212,
+   "avg_value20": 1304958315.0,
+   "rank_value": 4.257495,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "293490",
+   "name": "카카오게임즈",
+   "date": "2026-12-14",
+   "close": 12990.0,
+   "ma20": 12576.5,
+   "ma60": 11257.833333,
+   "momentum20": 0.106474,
+   "momentum60": 0.314777,
+   "atr14": 719.285714,
+   "stop_pct": 0.110745,
+   "avg_value20": 6700939998.5,
+   "rank_value": 4.179996,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "035900",
+   "name": "JYP Ent.",
+   "date": "2026-12-14",
+   "close": 48850.0,
+   "ma20": 47837.5,
+   "ma60": 41880.0,
+   "momentum20": 0.110227,
+   "momentum60": 0.247765,
+   "atr14": 2367.857143,
+   "stop_pct": 0.096944,
+   "avg_value20": 31514156842.5,
+   "rank_value": 3.976521,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "340570",
+   "name": "티앤엘",
+   "date": "2026-12-14",
+   "close": 30150.0,
+   "ma20": 28485.0,
+   "ma60": 26680.0,
+   "momentum20": 0.189349,
+   "momentum60": 0.108456,
+   "atr14": 1132.142857,
+   "stop_pct": 0.075101,
+   "avg_value20": 2080798272.5,
+   "rank_value": 3.749984,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "000080",
+   "name": "하이트진로",
+   "date": "2026-12-14",
+   "close": 16910.0,
+   "ma20": 16433.0,
+   "ma60": 15831.833333,
+   "momentum20": 0.027964,
+   "momentum60": 0.118386,
+   "atr14": 394.285714,
+   "stop_pct": 0.046633,
+   "avg_value20": 1642618798.5,
+   "rank_value": 3.526103,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "002790",
+   "name": "아모레퍼시픽홀딩스",
+   "date": "2026-12-14",
+   "close": 29650.0,
+   "ma20": 28705.0,
+   "ma60": 26780.0,
+   "momentum20": 0.096118,
+   "momentum60": 0.127376,
+   "atr14": 1039.285714,
+   "stop_pct": 0.070104,
+   "avg_value20": 3202773120.0,
+   "rank_value": 3.277241,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "013580",
+   "name": "계룡건설",
+   "date": "2026-12-14",
+   "close": 27950.0,
+   "ma20": 27097.5,
+   "ma60": 24580.0,
+   "momentum20": 0.091797,
+   "momentum60": 0.228571,
+   "atr14": 1500.0,
+   "stop_pct": 0.107335,
+   "avg_value20": 2911703357.5,
+   "rank_value": 3.239621,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "005300",
+   "name": "롯데칠성",
+   "date": "2026-12-14",
+   "close": 107300.0,
+   "ma20": 105685.0,
+   "ma60": 100803.333333,
+   "momentum20": 0.03074,
+   "momentum60": 0.114226,
+   "atr14": 2771.428571,
+   "stop_pct": 0.051658,
+   "avg_value20": 1745451680.0,
+   "rank_value": 3.12952,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "011200",
+   "name": "HMM",
+   "date": "2026-12-14",
+   "close": 23200.0,
+   "ma20": 22985.0,
+   "ma60": 22293.333333,
+   "momentum20": 0.047404,
+   "momentum60": 0.123487,
+   "atr14": 735.714286,
+   "stop_pct": 0.063424,
+   "avg_value20": 26623115355.0,
+   "rank_value": 2.934352,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "204620",
+   "name": "글로벌텍스프리",
+   "date": "2026-12-14",
+   "close": 6440.0,
+   "ma20": 6209.0,
+   "ma60": 5870.833333,
+   "momentum20": 0.199255,
+   "momentum60": 0.127846,
+   "atr14": 347.142857,
+   "stop_pct": 0.107808,
+   "avg_value20": 9346274154.5,
+   "rank_value": 2.901623,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "352820",
+   "name": "하이브",
+   "date": "2026-12-14",
+   "close": 191100.0,
+   "ma20": 178605.0,
+   "ma60": 167278.333333,
+   "momentum20": 0.206439,
+   "momentum60": 0.103986,
+   "atr14": 9600.0,
+   "stop_pct": 0.100471,
+   "avg_value20": 56942735585.0,
+   "rank_value": 2.885758,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "018290",
+   "name": "브이티",
+   "date": "2026-12-14",
+   "close": 12530.0,
+   "ma20": 11747.0,
+   "ma60": 11483.666667,
+   "momentum20": 0.18543,
+   "momentum60": 0.089565,
+   "atr14": 585.714286,
+   "stop_pct": 0.09349,
+   "avg_value20": 1778117218.5,
+   "rank_value": 2.736366,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "003380",
+   "name": "하림지주",
+   "date": "2026-12-14",
+   "close": 12770.0,
+   "ma20": 11413.0,
+   "ma60": 11338.333333,
+   "momentum20": 0.165146,
+   "momentum60": 0.136121,
+   "atr14": 694.642857,
+   "stop_pct": 0.108793,
+   "avg_value20": 10074932145.0,
+   "rank_value": 2.71582,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "030190",
+   "name": "NICE평가정보",
+   "date": "2026-12-14",
+   "close": 18140.0,
+   "ma20": 17116.0,
+   "ma60": 16912.0,
+   "momentum20": 0.071471,
+   "momentum60": 0.127408,
+   "atr14": 707.142857,
+   "stop_pct": 0.077965,
+   "avg_value20": 1830863965.0,
+   "rank_value": 2.694369,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "362320",
+   "name": "청담글로벌",
+   "date": "2026-12-14",
+   "close": 5380.0,
+   "ma20": 5280.5,
+   "ma60": 4820.916667,
+   "momentum20": 0.071713,
+   "momentum60": 0.203579,
+   "atr14": 306.071429,
+   "stop_pct": 0.113781,
+   "avg_value20": 1190036091.5,
+   "rank_value": 2.65128,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "122870",
+   "name": "와이지엔터테인먼트",
+   "date": "2026-12-14",
+   "close": 49800.0,
+   "ma20": 48190.0,
+   "ma60": 43639.166667,
+   "momentum20": 0.144828,
+   "momentum60": 0.116592,
+   "atr14": 2450.0,
+   "stop_pct": 0.098394,
+   "avg_value20": 10229263642.5,
+   "rank_value": 2.599483,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "041510",
+   "name": "에스엠",
+   "date": "2026-12-14",
+   "close": 94200.0,
+   "ma20": 93535.0,
+   "ma60": 84371.666667,
+   "momentum20": 0.25266,
+   "momentum60": 0.076571,
+   "atr14": 5350.0,
+   "stop_pct": 0.113588,
+   "avg_value20": 26651872680.0,
+   "rank_value": 2.588417,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "206650",
+   "name": "유바이오로직스",
+   "date": "2026-12-14",
+   "close": 9140.0,
+   "ma20": 8847.5,
+   "ma60": 8334.5,
+   "momentum20": 0.084223,
+   "momentum60": 0.088095,
+   "atr14": 310.0,
+   "stop_pct": 0.067834,
+   "avg_value20": 1171884664.0,
+   "rank_value": 2.551721,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "376300",
+   "name": "디어유",
+   "date": "2026-12-14",
+   "close": 21750.0,
+   "ma20": 21410.5,
+   "ma60": 19770.833333,
+   "momentum20": 0.058394,
+   "momentum60": 0.208333,
+   "atr14": 1296.428571,
+   "stop_pct": 0.119212,
+   "avg_value20": 3050411206.5,
+   "rank_value": 2.488976,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "022100",
+   "name": "포스코DX",
+   "date": "2026-12-14",
+   "close": 24450.0,
+   "ma20": 22757.5,
+   "ma60": 21104.666667,
+   "momentum20": 0.158768,
+   "momentum60": 0.12933,
+   "atr14": 1405.357143,
+   "stop_pct": 0.114958,
+   "avg_value20": 10351165752.5,
+   "rank_value": 2.454909,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "200130",
+   "name": "콜마비앤에이치",
+   "date": "2026-12-14",
+   "close": 8170.0,
+   "ma20": 7866.5,
+   "ma60": 7703.833333,
+   "momentum20": 0.149086,
+   "momentum60": 0.022528,
+   "atr14": 259.285714,
+   "stop_pct": 0.063473,
+   "avg_value20": 1043817069.0,
+   "rank_value": 2.304969,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "0126Z0",
+   "name": "삼성에피스홀딩스",
+   "date": "2026-12-14",
+   "close": 386000.0,
+   "ma20": 365875.0,
+   "ma60": 344850.0,
+   "momentum20": 0.082749,
+   "momentum60": 0.159159,
+   "atr14": 21571.428571,
+   "stop_pct": 0.111769,
+   "avg_value20": 19389808850.0,
+   "rank_value": 2.301085,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "013990",
+   "name": "아가방컴퍼니",
+   "date": "2026-12-14",
+   "close": 5280.0,
+   "ma20": 5063.25,
+   "ma60": 4929.833333,
+   "momentum20": 0.156627,
+   "momentum60": 0.123404,
+   "atr14": 314.285714,
+   "stop_pct": 0.119048,
+   "avg_value20": 1788499538.0,
+   "rank_value": 2.296445,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "097950",
+   "name": "CJ제일제당",
+   "date": "2026-12-14",
+   "close": 189100.0,
+   "ma20": 186980.0,
+   "ma60": 180866.666667,
+   "momentum20": 0.05114,
+   "momentum60": 0.061167,
+   "atr14": 4828.571429,
+   "stop_pct": 0.051069,
+   "avg_value20": 9420064400.0,
+   "rank_value": 2.23839,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "00104K",
+   "name": "CJ4우(전환)",
+   "date": "2026-12-14",
+   "close": 134500.0,
+   "ma20": 126275.0,
+   "ma60": 122585.0,
+   "momentum20": 0.204118,
+   "momentum60": 0.037008,
+   "atr14": 6407.142857,
+   "stop_pct": 0.095273,
+   "avg_value20": 1508489010.0,
+   "rank_value": 2.180089,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "001040",
+   "name": "CJ",
+   "date": "2026-12-14",
+   "close": 135500.0,
+   "ma20": 126825.0,
+   "ma60": 123785.0,
+   "momentum20": 0.213071,
+   "momentum60": 0.030418,
+   "atr14": 6607.142857,
+   "stop_pct": 0.097522,
+   "avg_value20": 15608928280.0,
+   "rank_value": 2.122163,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "003490",
+   "name": "대한항공",
+   "date": "2026-12-14",
+   "close": 32900.0,
+   "ma20": 31280.0,
+   "ma60": 29998.333333,
+   "momentum20": 0.037855,
+   "momentum60": 0.120954,
+   "atr14": 1382.142857,
+   "stop_pct": 0.084021,
+   "avg_value20": 68795592750.0,
+   "rank_value": 2.087919,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "068760",
+   "name": "셀트리온제약",
+   "date": "2026-12-14",
+   "close": 42400.0,
+   "ma20": 41265.0,
+   "ma60": 39553.333333,
+   "momentum20": 0.049505,
+   "momentum60": 0.080255,
+   "atr14": 1503.571429,
+   "stop_pct": 0.070923,
+   "avg_value20": 3323782545.0,
+   "rank_value": 1.916294,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "009450",
+   "name": "경동나비엔",
+   "date": "2026-12-14",
+   "close": 63900.0,
+   "ma20": 62930.0,
+   "ma60": 61190.0,
+   "momentum20": 0.054455,
+   "momentum60": 0.072148,
+   "atr14": 2192.857143,
+   "stop_pct": 0.068634,
+   "avg_value20": 1488300225.0,
+   "rank_value": 1.896166,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "280360",
+   "name": "롯데웰푸드",
+   "date": "2026-12-14",
+   "close": 149900.0,
+   "ma20": 136755.0,
+   "ma60": 127260.0,
+   "momentum20": 0.090182,
+   "momentum60": 0.098974,
+   "atr14": 7792.857143,
+   "stop_pct": 0.103974,
+   "avg_value20": 5025214760.0,
+   "rank_value": 1.836167,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "000120",
+   "name": "CJ대한통운",
+   "date": "2026-12-14",
+   "close": 74000.0,
+   "ma20": 71110.0,
+   "ma60": 69446.666667,
+   "momentum20": 0.077147,
+   "momentum60": 0.032078,
+   "atr14": 2257.142857,
+   "stop_pct": 0.061004,
+   "avg_value20": 3511927165.0,
+   "rank_value": 1.642705,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "003570",
+   "name": "SNT다이내믹스",
+   "date": "2026-12-14",
+   "close": 30900.0,
+   "ma20": 30760.0,
+   "ma60": 28578.333333,
+   "momentum20": 0.018122,
+   "momentum60": 0.119565,
+   "atr14": 1514.285714,
+   "stop_pct": 0.098012,
+   "avg_value20": 1689838925.0,
+   "rank_value": 1.6118,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "323410",
+   "name": "카카오뱅크",
+   "date": "2026-12-14",
+   "close": 22250.0,
+   "ma20": 22157.5,
+   "ma60": 20813.0,
+   "momentum20": 0.049528,
+   "momentum60": 0.052009,
+   "atr14": 775.0,
+   "stop_pct": 0.069663,
+   "avg_value20": 14845742697.5,
+   "rank_value": 1.464681,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "037270",
+   "name": "YG PLUS",
+   "date": "2026-12-14",
+   "close": 3335.0,
+   "ma20": 3221.75,
+   "ma60": 3078.5,
+   "momentum20": 0.077544,
+   "momentum60": 0.053712,
+   "atr14": 152.857143,
+   "stop_pct": 0.091668,
+   "avg_value20": 6737524757.25,
+   "rank_value": 1.37987,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "090430",
+   "name": "아모레퍼시픽",
+   "date": "2026-12-14",
+   "close": 144900.0,
+   "ma20": 140805.0,
+   "ma60": 136155.0,
+   "momentum20": 0.118056,
+   "momentum60": 0.00625,
+   "atr14": 6028.571429,
+   "stop_pct": 0.08321,
+   "avg_value20": 31254038065.0,
+   "rank_value": 1.225145,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "192080",
+   "name": "더블유게임즈",
+   "date": "2026-12-14",
+   "close": 61300.0,
+   "ma20": 57230.0,
+   "ma60": 56816.666667,
+   "momentum20": 0.031987,
+   "momentum60": 0.056897,
+   "atr14": 2371.428571,
+   "stop_pct": 0.077371,
+   "avg_value20": 2576871810.0,
+   "rank_value": 1.213178,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "015860",
+   "name": "일진홀딩스",
+   "date": "2026-12-14",
+   "close": 7290.0,
+   "ma20": 6768.0,
+   "ma60": 6694.666667,
+   "momentum20": 0.032578,
+   "momentum60": 0.076809,
+   "atr14": 370.357143,
+   "stop_pct": 0.101607,
+   "avg_value20": 1132620708.0,
+   "rank_value": 1.163638,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "030000",
+   "name": "제일기획",
+   "date": "2026-12-14",
+   "close": 19390.0,
+   "ma20": 19269.5,
+   "ma60": 18986.5,
+   "momentum20": 0.016247,
+   "momentum60": 0.031932,
+   "atr14": 449.285714,
+   "stop_pct": 0.046342,
+   "avg_value20": 10112697962.0,
+   "rank_value": 1.107336,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "086280",
+   "name": "현대글로비스",
+   "date": "2026-12-14",
+   "close": 214500.0,
+   "ma20": 207290.0,
+   "ma60": 197915.0,
+   "momentum20": 0.036232,
+   "momentum60": 0.0489,
+   "atr14": 8492.857143,
+   "stop_pct": 0.079187,
+   "avg_value20": 25580743970.0,
+   "rank_value": 1.107059,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "020560",
+   "name": "아시아나항공",
+   "date": "2026-12-11",
+   "close": 8550.0,
+   "ma20": 8411.5,
+   "ma60": 8027.166667,
+   "momentum20": 0.013033,
+   "momentum60": 0.074121,
+   "atr14": 396.428571,
+   "stop_pct": 0.092732,
+   "avg_value20": 1575420639.0,
+   "rank_value": 1.071598,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "271560",
+   "name": "오리온",
+   "date": "2026-12-14",
+   "close": 118200.0,
+   "ma20": 116225.0,
+   "ma60": 112965.0,
+   "momentum20": 0.029617,
+   "momentum60": 0.018966,
+   "atr14": 3500.0,
+   "stop_pct": 0.059222,
+   "avg_value20": 9883533085.0,
+   "rank_value": 0.784375,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "294870",
+   "name": "IPARK현대산업개발",
+   "date": "2026-12-14",
+   "close": 25050.0,
+   "ma20": 24350.0,
+   "ma60": 23523.333333,
+   "momentum20": 0.030864,
+   "momentum60": 0.022449,
+   "atr14": 976.785714,
+   "stop_pct": 0.077987,
+   "avg_value20": 3209481807.5,
+   "rank_value": 0.662036,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "211050",
+   "name": "인카금융서비스",
+   "date": "2026-12-14",
+   "close": 10720.0,
+   "ma20": 10597.5,
+   "ma60": 10104.333333,
+   "momentum20": 0.02682,
+   "momentum60": 0.002806,
+   "atr14": 392.142857,
+   "stop_pct": 0.073161,
+   "avg_value20": 1270874242.0,
+   "rank_value": 0.339301,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  }
+ ],
+ "price_eligible": [
+  {
+   "market": "KR",
+   "symbol": "000400",
+   "name": "롯데손해보험",
+   "date": "2026-12-14",
+   "close": 2650.0,
+   "ma20": 2595.5,
+   "ma60": 2425.916667,
+   "momentum20": 0.053678,
+   "momentum60": 0.295844,
+   "atr14": 46.785714,
+   "stop_pct": 0.04,
+   "avg_value20": 2039536776.5,
+   "rank_value": 11.270316,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "093320",
+   "name": "케이아이엔엑스",
+   "date": "2026-12-14",
+   "close": 175000.0,
+   "ma20": 173300.0,
+   "ma60": 155821.666667,
+   "momentum20": 0.005747,
+   "momentum60": 0.243781,
+   "atr14": 2307.142857,
+   "stop_pct": 0.04,
+   "avg_value20": 1361773180.0,
+   "rank_value": 11.269052,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "489460",
+   "name": "바이오비쥬",
+   "date": "2026-12-14",
+   "close": 18830.0,
+   "ma20": 17404.0,
+   "ma60": 14257.5,
+   "momentum20": 0.255333,
+   "momentum60": 0.647419,
+   "atr14": 895.0,
+   "stop_pct": 0.095061,
+   "avg_value20": 1986896546.0,
+   "rank_value": 10.321465,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "068270",
+   "name": "셀트리온",
+   "date": "2026-12-14",
+   "close": 226500.0,
+   "ma20": 217000.0,
+   "ma60": 199565.0,
+   "momentum20": 0.055944,
+   "momentum60": 0.276056,
+   "atr14": 6964.285714,
+   "stop_pct": 0.061495,
+   "avg_value20": 107217801600.0,
+   "rank_value": 6.11471,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "002320",
+   "name": "한진",
+   "date": "2026-12-14",
+   "close": 20550.0,
+   "ma20": 20494.5,
+   "ma60": 17956.833333,
+   "momentum20": 0.108414,
+   "momentum60": 0.412371,
+   "atr14": 1080.0,
+   "stop_pct": 0.105109,
+   "avg_value20": 4248522037.0,
+   "rank_value": 5.533057,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "086450",
+   "name": "동국제약",
+   "date": "2026-12-14",
+   "close": 28100.0,
+   "ma20": 26102.5,
+   "ma60": 24207.5,
+   "momentum20": 0.219089,
+   "momentum60": 0.384236,
+   "atr14": 1632.142857,
+   "stop_pct": 0.116167,
+   "avg_value20": 16648205547.5,
+   "rank_value": 5.477943,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "058850",
+   "name": "KTcs",
+   "date": "2026-12-14",
+   "close": 2515.0,
+   "ma20": 2361.25,
+   "ma60": 2205.916667,
+   "momentum20": 0.10793,
+   "momentum60": 0.177986,
+   "atr14": 78.571429,
+   "stop_pct": 0.062482,
+   "avg_value20": 2012695511.0,
+   "rank_value": 4.800191,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "053030",
+   "name": "바이넥스",
+   "date": "2026-12-14",
+   "close": 8150.0,
+   "ma20": 7655.0,
+   "ma60": 6678.0,
+   "momentum20": 0.22006,
+   "momentum60": 0.277429,
+   "atr14": 444.285714,
+   "stop_pct": 0.109027,
+   "avg_value20": 1196033322.5,
+   "rank_value": 4.668224,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "215200",
+   "name": "메가스터디교육",
+   "date": "2026-12-14",
+   "close": 42550.0,
+   "ma20": 41075.0,
+   "ma60": 39223.333333,
+   "momentum20": 0.040342,
+   "momentum60": 0.22446,
+   "atr14": 1457.142857,
+   "stop_pct": 0.068491,
+   "avg_value20": 1320701317.5,
+   "rank_value": 4.403893,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "145720",
+   "name": "덴티움",
+   "date": "2026-12-14",
+   "close": 44700.0,
+   "ma20": 42082.5,
+   "ma60": 39865.0,
+   "momentum20": 0.150579,
+   "momentum60": 0.198391,
+   "atr14": 1882.142857,
+   "stop_pct": 0.084212,
+   "avg_value20": 1304958315.0,
+   "rank_value": 4.257495,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "293490",
+   "name": "카카오게임즈",
+   "date": "2026-12-14",
+   "close": 12990.0,
+   "ma20": 12576.5,
+   "ma60": 11257.833333,
+   "momentum20": 0.106474,
+   "momentum60": 0.314777,
+   "atr14": 719.285714,
+   "stop_pct": 0.110745,
+   "avg_value20": 6700939998.5,
+   "rank_value": 4.179996,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "035900",
+   "name": "JYP Ent.",
+   "date": "2026-12-14",
+   "close": 48850.0,
+   "ma20": 47837.5,
+   "ma60": 41880.0,
+   "momentum20": 0.110227,
+   "momentum60": 0.247765,
+   "atr14": 2367.857143,
+   "stop_pct": 0.096944,
+   "avg_value20": 31514156842.5,
+   "rank_value": 3.976521,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "340570",
+   "name": "티앤엘",
+   "date": "2026-12-14",
+   "close": 30150.0,
+   "ma20": 28485.0,
+   "ma60": 26680.0,
+   "momentum20": 0.189349,
+   "momentum60": 0.108456,
+   "atr14": 1132.142857,
+   "stop_pct": 0.075101,
+   "avg_value20": 2080798272.5,
+   "rank_value": 3.749984,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "000080",
+   "name": "하이트진로",
+   "date": "2026-12-14",
+   "close": 16910.0,
+   "ma20": 16433.0,
+   "ma60": 15831.833333,
+   "momentum20": 0.027964,
+   "momentum60": 0.118386,
+   "atr14": 394.285714,
+   "stop_pct": 0.046633,
+   "avg_value20": 1642618798.5,
+   "rank_value": 3.526103,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "002790",
+   "name": "아모레퍼시픽홀딩스",
+   "date": "2026-12-14",
+   "close": 29650.0,
+   "ma20": 28705.0,
+   "ma60": 26780.0,
+   "momentum20": 0.096118,
+   "momentum60": 0.127376,
+   "atr14": 1039.285714,
+   "stop_pct": 0.070104,
+   "avg_value20": 3202773120.0,
+   "rank_value": 3.277241,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "013580",
+   "name": "계룡건설",
+   "date": "2026-12-14",
+   "close": 27950.0,
+   "ma20": 27097.5,
+   "ma60": 24580.0,
+   "momentum20": 0.091797,
+   "momentum60": 0.228571,
+   "atr14": 1500.0,
+   "stop_pct": 0.107335,
+   "avg_value20": 2911703357.5,
+   "rank_value": 3.239621,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "005300",
+   "name": "롯데칠성",
+   "date": "2026-12-14",
+   "close": 107300.0,
+   "ma20": 105685.0,
+   "ma60": 100803.333333,
+   "momentum20": 0.03074,
+   "momentum60": 0.114226,
+   "atr14": 2771.428571,
+   "stop_pct": 0.051658,
+   "avg_value20": 1745451680.0,
+   "rank_value": 3.12952,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "011200",
+   "name": "HMM",
+   "date": "2026-12-14",
+   "close": 23200.0,
+   "ma20": 22985.0,
+   "ma60": 22293.333333,
+   "momentum20": 0.047404,
+   "momentum60": 0.123487,
+   "atr14": 735.714286,
+   "stop_pct": 0.063424,
+   "avg_value20": 26623115355.0,
+   "rank_value": 2.934352,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "204620",
+   "name": "글로벌텍스프리",
+   "date": "2026-12-14",
+   "close": 6440.0,
+   "ma20": 6209.0,
+   "ma60": 5870.833333,
+   "momentum20": 0.199255,
+   "momentum60": 0.127846,
+   "atr14": 347.142857,
+   "stop_pct": 0.107808,
+   "avg_value20": 9346274154.5,
+   "rank_value": 2.901623,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "352820",
+   "name": "하이브",
+   "date": "2026-12-14",
+   "close": 191100.0,
+   "ma20": 178605.0,
+   "ma60": 167278.333333,
+   "momentum20": 0.206439,
+   "momentum60": 0.103986,
+   "atr14": 9600.0,
+   "stop_pct": 0.100471,
+   "avg_value20": 56942735585.0,
+   "rank_value": 2.885758,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "018290",
+   "name": "브이티",
+   "date": "2026-12-14",
+   "close": 12530.0,
+   "ma20": 11747.0,
+   "ma60": 11483.666667,
+   "momentum20": 0.18543,
+   "momentum60": 0.089565,
+   "atr14": 585.714286,
+   "stop_pct": 0.09349,
+   "avg_value20": 1778117218.5,
+   "rank_value": 2.736366,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "003380",
+   "name": "하림지주",
+   "date": "2026-12-14",
+   "close": 12770.0,
+   "ma20": 11413.0,
+   "ma60": 11338.333333,
+   "momentum20": 0.165146,
+   "momentum60": 0.136121,
+   "atr14": 694.642857,
+   "stop_pct": 0.108793,
+   "avg_value20": 10074932145.0,
+   "rank_value": 2.71582,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "030190",
+   "name": "NICE평가정보",
+   "date": "2026-12-14",
+   "close": 18140.0,
+   "ma20": 17116.0,
+   "ma60": 16912.0,
+   "momentum20": 0.071471,
+   "momentum60": 0.127408,
+   "atr14": 707.142857,
+   "stop_pct": 0.077965,
+   "avg_value20": 1830863965.0,
+   "rank_value": 2.694369,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "362320",
+   "name": "청담글로벌",
+   "date": "2026-12-14",
+   "close": 5380.0,
+   "ma20": 5280.5,
+   "ma60": 4820.916667,
+   "momentum20": 0.071713,
+   "momentum60": 0.203579,
+   "atr14": 306.071429,
+   "stop_pct": 0.113781,
+   "avg_value20": 1190036091.5,
+   "rank_value": 2.65128,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "122870",
+   "name": "와이지엔터테인먼트",
+   "date": "2026-12-14",
+   "close": 49800.0,
+   "ma20": 48190.0,
+   "ma60": 43639.166667,
+   "momentum20": 0.144828,
+   "momentum60": 0.116592,
+   "atr14": 2450.0,
+   "stop_pct": 0.098394,
+   "avg_value20": 10229263642.5,
+   "rank_value": 2.599483,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "041510",
+   "name": "에스엠",
+   "date": "2026-12-14",
+   "close": 94200.0,
+   "ma20": 93535.0,
+   "ma60": 84371.666667,
+   "momentum20": 0.25266,
+   "momentum60": 0.076571,
+   "atr14": 5350.0,
+   "stop_pct": 0.113588,
+   "avg_value20": 26651872680.0,
+   "rank_value": 2.588417,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "206650",
+   "name": "유바이오로직스",
+   "date": "2026-12-14",
+   "close": 9140.0,
+   "ma20": 8847.5,
+   "ma60": 8334.5,
+   "momentum20": 0.084223,
+   "momentum60": 0.088095,
+   "atr14": 310.0,
+   "stop_pct": 0.067834,
+   "avg_value20": 1171884664.0,
+   "rank_value": 2.551721,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "376300",
+   "name": "디어유",
+   "date": "2026-12-14",
+   "close": 21750.0,
+   "ma20": 21410.5,
+   "ma60": 19770.833333,
+   "momentum20": 0.058394,
+   "momentum60": 0.208333,
+   "atr14": 1296.428571,
+   "stop_pct": 0.119212,
+   "avg_value20": 3050411206.5,
+   "rank_value": 2.488976,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "022100",
+   "name": "포스코DX",
+   "date": "2026-12-14",
+   "close": 24450.0,
+   "ma20": 22757.5,
+   "ma60": 21104.666667,
+   "momentum20": 0.158768,
+   "momentum60": 0.12933,
+   "atr14": 1405.357143,
+   "stop_pct": 0.114958,
+   "avg_value20": 10351165752.5,
+   "rank_value": 2.454909,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "200130",
+   "name": "콜마비앤에이치",
+   "date": "2026-12-14",
+   "close": 8170.0,
+   "ma20": 7866.5,
+   "ma60": 7703.833333,
+   "momentum20": 0.149086,
+   "momentum60": 0.022528,
+   "atr14": 259.285714,
+   "stop_pct": 0.063473,
+   "avg_value20": 1043817069.0,
+   "rank_value": 2.304969,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "0126Z0",
+   "name": "삼성에피스홀딩스",
+   "date": "2026-12-14",
+   "close": 386000.0,
+   "ma20": 365875.0,
+   "ma60": 344850.0,
+   "momentum20": 0.082749,
+   "momentum60": 0.159159,
+   "atr14": 21571.428571,
+   "stop_pct": 0.111769,
+   "avg_value20": 19389808850.0,
+   "rank_value": 2.301085,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "013990",
+   "name": "아가방컴퍼니",
+   "date": "2026-12-14",
+   "close": 5280.0,
+   "ma20": 5063.25,
+   "ma60": 4929.833333,
+   "momentum20": 0.156627,
+   "momentum60": 0.123404,
+   "atr14": 314.285714,
+   "stop_pct": 0.119048,
+   "avg_value20": 1788499538.0,
+   "rank_value": 2.296445,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "097950",
+   "name": "CJ제일제당",
+   "date": "2026-12-14",
+   "close": 189100.0,
+   "ma20": 186980.0,
+   "ma60": 180866.666667,
+   "momentum20": 0.05114,
+   "momentum60": 0.061167,
+   "atr14": 4828.571429,
+   "stop_pct": 0.051069,
+   "avg_value20": 9420064400.0,
+   "rank_value": 2.23839,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "00104K",
+   "name": "CJ4우(전환)",
+   "date": "2026-12-14",
+   "close": 134500.0,
+   "ma20": 126275.0,
+   "ma60": 122585.0,
+   "momentum20": 0.204118,
+   "momentum60": 0.037008,
+   "atr14": 6407.142857,
+   "stop_pct": 0.095273,
+   "avg_value20": 1508489010.0,
+   "rank_value": 2.180089,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "001040",
+   "name": "CJ",
+   "date": "2026-12-14",
+   "close": 135500.0,
+   "ma20": 126825.0,
+   "ma60": 123785.0,
+   "momentum20": 0.213071,
+   "momentum60": 0.030418,
+   "atr14": 6607.142857,
+   "stop_pct": 0.097522,
+   "avg_value20": 15608928280.0,
+   "rank_value": 2.122163,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "003490",
+   "name": "대한항공",
+   "date": "2026-12-14",
+   "close": 32900.0,
+   "ma20": 31280.0,
+   "ma60": 29998.333333,
+   "momentum20": 0.037855,
+   "momentum60": 0.120954,
+   "atr14": 1382.142857,
+   "stop_pct": 0.084021,
+   "avg_value20": 68795592750.0,
+   "rank_value": 2.087919,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "068760",
+   "name": "셀트리온제약",
+   "date": "2026-12-14",
+   "close": 42400.0,
+   "ma20": 41265.0,
+   "ma60": 39553.333333,
+   "momentum20": 0.049505,
+   "momentum60": 0.080255,
+   "atr14": 1503.571429,
+   "stop_pct": 0.070923,
+   "avg_value20": 3323782545.0,
+   "rank_value": 1.916294,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "009450",
+   "name": "경동나비엔",
+   "date": "2026-12-14",
+   "close": 63900.0,
+   "ma20": 62930.0,
+   "ma60": 61190.0,
+   "momentum20": 0.054455,
+   "momentum60": 0.072148,
+   "atr14": 2192.857143,
+   "stop_pct": 0.068634,
+   "avg_value20": 1488300225.0,
+   "rank_value": 1.896166,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "280360",
+   "name": "롯데웰푸드",
+   "date": "2026-12-14",
+   "close": 149900.0,
+   "ma20": 136755.0,
+   "ma60": 127260.0,
+   "momentum20": 0.090182,
+   "momentum60": 0.098974,
+   "atr14": 7792.857143,
+   "stop_pct": 0.103974,
+   "avg_value20": 5025214760.0,
+   "rank_value": 1.836167,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "000120",
+   "name": "CJ대한통운",
+   "date": "2026-12-14",
+   "close": 74000.0,
+   "ma20": 71110.0,
+   "ma60": 69446.666667,
+   "momentum20": 0.077147,
+   "momentum60": 0.032078,
+   "atr14": 2257.142857,
+   "stop_pct": 0.061004,
+   "avg_value20": 3511927165.0,
+   "rank_value": 1.642705,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "003570",
+   "name": "SNT다이내믹스",
+   "date": "2026-12-14",
+   "close": 30900.0,
+   "ma20": 30760.0,
+   "ma60": 28578.333333,
+   "momentum20": 0.018122,
+   "momentum60": 0.119565,
+   "atr14": 1514.285714,
+   "stop_pct": 0.098012,
+   "avg_value20": 1689838925.0,
+   "rank_value": 1.6118,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "323410",
+   "name": "카카오뱅크",
+   "date": "2026-12-14",
+   "close": 22250.0,
+   "ma20": 22157.5,
+   "ma60": 20813.0,
+   "momentum20": 0.049528,
+   "momentum60": 0.052009,
+   "atr14": 775.0,
+   "stop_pct": 0.069663,
+   "avg_value20": 14845742697.5,
+   "rank_value": 1.464681,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "037270",
+   "name": "YG PLUS",
+   "date": "2026-12-14",
+   "close": 3335.0,
+   "ma20": 3221.75,
+   "ma60": 3078.5,
+   "momentum20": 0.077544,
+   "momentum60": 0.053712,
+   "atr14": 152.857143,
+   "stop_pct": 0.091668,
+   "avg_value20": 6737524757.25,
+   "rank_value": 1.37987,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "090430",
+   "name": "아모레퍼시픽",
+   "date": "2026-12-14",
+   "close": 144900.0,
+   "ma20": 140805.0,
+   "ma60": 136155.0,
+   "momentum20": 0.118056,
+   "momentum60": 0.00625,
+   "atr14": 6028.571429,
+   "stop_pct": 0.08321,
+   "avg_value20": 31254038065.0,
+   "rank_value": 1.225145,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "192080",
+   "name": "더블유게임즈",
+   "date": "2026-12-14",
+   "close": 61300.0,
+   "ma20": 57230.0,
+   "ma60": 56816.666667,
+   "momentum20": 0.031987,
+   "momentum60": 0.056897,
+   "atr14": 2371.428571,
+   "stop_pct": 0.077371,
+   "avg_value20": 2576871810.0,
+   "rank_value": 1.213178,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "015860",
+   "name": "일진홀딩스",
+   "date": "2026-12-14",
+   "close": 7290.0,
+   "ma20": 6768.0,
+   "ma60": 6694.666667,
+   "momentum20": 0.032578,
+   "momentum60": 0.076809,
+   "atr14": 370.357143,
+   "stop_pct": 0.101607,
+   "avg_value20": 1132620708.0,
+   "rank_value": 1.163638,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "030000",
+   "name": "제일기획",
+   "date": "2026-12-14",
+   "close": 19390.0,
+   "ma20": 19269.5,
+   "ma60": 18986.5,
+   "momentum20": 0.016247,
+   "momentum60": 0.031932,
+   "atr14": 449.285714,
+   "stop_pct": 0.046342,
+   "avg_value20": 10112697962.0,
+   "rank_value": 1.107336,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "086280",
+   "name": "현대글로비스",
+   "date": "2026-12-14",
+   "close": 214500.0,
+   "ma20": 207290.0,
+   "ma60": 197915.0,
+   "momentum20": 0.036232,
+   "momentum60": 0.0489,
+   "atr14": 8492.857143,
+   "stop_pct": 0.079187,
+   "avg_value20": 25580743970.0,
+   "rank_value": 1.107059,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "020560",
+   "name": "아시아나항공",
+   "date": "2026-12-11",
+   "close": 8550.0,
+   "ma20": 8411.5,
+   "ma60": 8027.166667,
+   "momentum20": 0.013033,
+   "momentum60": 0.074121,
+   "atr14": 396.428571,
+   "stop_pct": 0.092732,
+   "avg_value20": 1575420639.0,
+   "rank_value": 1.071598,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "271560",
+   "name": "오리온",
+   "date": "2026-12-14",
+   "close": 118200.0,
+   "ma20": 116225.0,
+   "ma60": 112965.0,
+   "momentum20": 0.029617,
+   "momentum60": 0.018966,
+   "atr14": 3500.0,
+   "stop_pct": 0.059222,
+   "avg_value20": 9883533085.0,
+   "rank_value": 0.784375,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "294870",
+   "name": "IPARK현대산업개발",
+   "date": "2026-12-14",
+   "close": 25050.0,
+   "ma20": 24350.0,
+   "ma60": 23523.333333,
+   "momentum20": 0.030864,
+   "momentum60": 0.022449,
+   "atr14": 976.785714,
+   "stop_pct": 0.077987,
+   "avg_value20": 3209481807.5,
+   "rank_value": 0.662036,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  },
+  {
+   "market": "KR",
+   "symbol": "211050",
+   "name": "인카금융서비스",
+   "date": "2026-12-14",
+   "close": 10720.0,
+   "ma20": 10597.5,
+   "ma60": 10104.333333,
+   "momentum20": 0.02682,
+   "momentum60": 0.002806,
+   "atr14": 392.142857,
+   "stop_pct": 0.073161,
+   "avg_value20": 1270874242.0,
+   "rank_value": 0.339301,
+   "eligible": true,
+   "price_eligible": true,
+   "reasons": []
+  }
+ ],
+ "watchlist": [
+  {
+   "market": "KR",
+   "symbol": "068270",
+   "name": "셀트리온",
+   "date": "2026-12-14",
+   "close": 226500.0,
+   "targets": [
+    {
+     "gross_target": 0.05,
+     "price": 238000.0,
+     "net_return": 0.044487,
+     "net_reward_risk": 0.659822,
+     "net_profit_krw": 0.0
+    },
+    {
+     "gross_target": 0.1,
+     "price": 249500.0,
+     "net_return": 0.094956,
+     "net_reward_risk": 1.40837,
+     "net_profit_krw": 0.0
+    }
+   ],
+   "stop": 212500.0,
+   "momentum20": 0.055944,
+   "status": "조건부 관찰 · 현재가 확인 필요",
+   "reasons": [],
+   "rank": 1.819473,
+   "momentum60": 0.276056,
+   "stop_pct": 0.06181,
+   "avg_value20": 107217801600.0
+  },
+  {
+   "market": "KR",
+   "symbol": "011200",
+   "name": "HMM",
+   "date": "2026-12-14",
+   "close": 23200.0,
+   "targets": [
+    {
+     "gross_target": 0.05,
+     "price": 24400.0,
+     "net_return": 0.045433,
+     "net_reward_risk": 0.646724,
+     "net_profit_krw": 0.0
+    },
+    {
+     "gross_target": 0.1,
+     "price": 25550.0,
+     "net_return": 0.094705,
+     "net_reward_risk": 1.348107,
+     "net_profit_krw": 0.0
+    }
+   ],
+   "stop": 21700.0,
+   "momentum20": 0.047404,
+   "status": "조건부 관찰 · 현재가 확인 필요",
+   "reasons": [],
+   "rank": 1.494839,
+   "momentum60": 0.123487,
+   "stop_pct": 0.064655,
+   "avg_value20": 26623115355.0
+  },
+  {
+   "market": "KR",
+   "symbol": "323410",
+   "name": "카카오뱅크",
+   "date": "2026-12-14",
+   "close": 22250.0,
+   "targets": [
+    {
+     "gross_target": 0.05,
+     "price": 23400.0,
+     "net_return": 0.045394,
+     "net_reward_risk": 0.603419,
+     "net_profit_krw": 0.0
+    },
+    {
+     "gross_target": 0.1,
+     "price": 24500.0,
+     "net_return": 0.094537,
+     "net_reward_risk": 1.256664,
+     "net_profit_krw": 0.0
+    }
+   ],
+   "stop": 20700.0,
+   "momentum20": 0.049528,
+   "status": "조건부 관찰 · 현재가 확인 필요",
+   "reasons": [],
+   "rank": 1.421942,
+   "momentum60": 0.052009,
+   "stop_pct": 0.069663,
+   "avg_value20": 14845742697.5
+  },
+  {
+   "market": "KR",
+   "symbol": "030000",
+   "name": "제일기획",
+   "date": "2026-12-14",
+   "close": 19390.0,
+   "targets": [
+    {
+     "gross_target": 0.05,
+     "price": 20400.0,
+     "net_return": 0.045795,
+     "net_reward_risk": 0.878645,
+     "net_profit_krw": 0.0
+    },
+    {
+     "gross_target": 0.1,
+     "price": 21350.0,
+     "net_return": 0.094496,
+     "net_reward_risk": 1.81305,
+     "net_profit_krw": 0.0
+    }
+   ],
+   "stop": 18490.0,
+   "momentum20": 0.016247,
+   "status": "조건부 관찰 · 현재가 확인 필요",
+   "reasons": [],
+   "rank": 0.701195,
+   "momentum60": 0.031932,
+   "stop_pct": 0.046416,
+   "avg_value20": 10112697962.0
+  }
+ ],
+ "news": {
+  "created_at": "2026-12-15T00:11:26+00:00",
+  "candidates": [
+   {
+    "market": "KR",
+    "symbol": "000400",
+    "name": "롯데손해보험",
+    "date": "2026-12-14",
+    "close": 2650.0,
+    "momentum20": 0.053678,
+    "momentum60": 0.295844,
+    "ma20": 2595.5,
+    "atr14": 46.785714,
+    "eligible": true,
+    "reasons": [],
+    "signature": "406a461a1c203808c6df2a850004640a2cd670999a7e116803a68c90b86b7d99"
+   },
+   {
+    "market": "KR",
+    "symbol": "093320",
+    "name": "케이아이엔엑스",
+    "date": "2026-12-14",
+    "close": 175000.0,
+    "momentum20": 0.005747,
+    "momentum60": 0.243781,
+    "ma20": 173300.0,
+    "atr14": 2307.142857,
+    "eligible": true,
+    "reasons": [],
+    "signature": "41b82ebeee92188613d4a8d320b890a3a23a5a13ef099d10b38160c1ed2a2bbe"
+   },
+   {
+    "market": "KR",
+    "symbol": "489460",
+    "name": "바이오비쥬",
+    "date": "2026-12-14",
+    "close": 18830.0,
+    "momentum20": 0.255333,
+    "momentum60": 0.647419,
+    "ma20": 17404.0,
+    "atr14": 895.0,
+    "eligible": true,
+    "reasons": [],
+    "signature": "45599d813723524bd5097080121e678fd6d22a8e7847ed7ee800fe3e92dc1a35"
+   },
+   {
+    "market": "KR",
+    "symbol": "068270",
+    "name": "셀트리온",
+    "date": "2026-12-14",
+    "close": 226500.0,
+    "momentum20": 0.055944,
+    "momentum60": 0.276056,
+    "ma20": 217000.0,
+    "atr14": 6964.285714,
+    "eligible": true,
+    "reasons": [],
+    "signature": "453f7ff018a41a314e9815963eee76a5b03cbd182d838cc7cbd1affdc82f9c41"
+   },
+   {
+    "market": "KR",
+    "symbol": "002320",
+    "name": "한진",
+    "date": "2026-12-14",
+    "close": 20550.0,
+    "momentum20": 0.108414,
+    "momentum60": 0.412371,
+    "ma20": 20494.5,
+    "atr14": 1080.0,
+    "eligible": true,
+    "reasons": [],
+    "signature": "1b06c0b288811d89044f3199e253e457411aa498eae6847cd89caaf4fee9d569"
+   }
+  ],
+  "items": [
+   {
+    "id": "N1",
+    "title": "[미르의 머니무브]세계가 다시 ‘돈줄’ 조인다…2027년 돈의 흐름이 바...",
+    "url": "https://www.mediapen.com/news/view/1144760",
+    "description": "일본의 금리인상과 엔화강세가 동시에 진행될 경우, 글로벌 투자자들이 해외 위험자산의 투자 비중을 줄일 가능성이 있다. 한국 증시도 이런 글로벌 자산 재배분의 영향권에...",
+    "published_at": "2026-12-15T00:08:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.222635+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N2",
+    "title": "주가는 2028년 이익을 먼저 본다",
+    "url": "https://magazine.hankyung.com/money/article/202611171692c",
+    "description": "다만 견조한 성장과 물가 수준을 감안하면 미국 중앙은행(Fed)와 한국은행은 2027년 1분기까지 추가 금리... 미국의 정책 불확실성이 줄어들고 금리와 원·달러 환율이 안정된다면 국내 증시에서 이탈했던 외국인 자금이...",
+    "published_at": "2026-12-14T21:02:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.222635+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N3",
+    "title": "코스피 1.32% 반등에도 외국인 매도세 지속…국고채 금리 장기물 중심 하...",
+    "url": "https://www.ppss.kr/news/articleView.html?idxno=326564",
+    "description": "국고채 금리의 하락은 증시 반등에도 안전자산에 대한 수요가 유지되고 있을 가능성을 보여준다. 특히 이재명 대통령이 미국 경제전문방송 CNBC와의 인터뷰에서 한국 증시의 저평가를 언급하며 추가 상승 가능성에...",
+    "published_at": "2026-12-14T08:13:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.222635+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N4",
+    "title": "케빈 워시 연준 의장, 뉴욕증시 급락에도 긴축 기조…월가 금리 인하 기...",
+    "url": "https://www.jemin.com/news/articleView.html?idxno=851802",
+    "description": "한국 증시도 미국의 통화정책 변화에서 자유롭지 않다. 미국 국채금리와 달러화 가치의 움직임은 외국인 투자자들의 자금 배분과 원화 환율, 국내 반도체 기업의 주가 변동성에 영향을 미칠 수 있다. 향후 글로벌...",
+    "published_at": "2026-12-13T23:46:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.222635+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N5",
+    "title": "日 총리의 위험한 발상! 외환 보유까지 손댄다 | 日이 외환위기? 엔·달...",
+    "url": "http://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612140014&t=NN",
+    "description": "그 중에서 단연 관심이 됐던 것은 다카이치 일본 총리가 환율 방어 용도로만 사용하던 외환 보유를... 지난주 금요일 한국 증시를 폭락시켰던 것이 텍사스 지역의 AI 전력망 사업이 과잉된 것으로 나왔지...",
+    "published_at": "2026-12-13T22:01:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.222635+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N6",
+    "title": "수출은 사상 최대인데 원화는 왜 약한가…한국 경제의 두 얼굴",
+    "url": "https://www.geconomy.co.kr/news/article.html?no=326888",
+    "description": "11월 원·달러 환율의 일평균 변동 폭은 5.2원으로 전월의 4.6원보다 커졌으며 일평균 변동률도 0.34%에서 0.39%로 높아졌다. ◇ 한국 코스피 8.2% 하락…AI 의존도가 증시 변동성 키워 글로벌 주식시장에서도 AI 산업에 대한...",
+    "published_at": "2026-12-13T21:20:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.222635+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N7",
+    "title": "美 이어 유럽·영국·일본도 금리 인상 예고…세계경제 다시 긴축의 시...",
+    "url": "https://www.geconomy.co.kr/news/article.html?no=326887",
+    "description": "국내 증시와 외환시장의 변동성을 확대할 가능성이 있다. 한국은행의 통화정책 운용도 더욱 어려워질 전망이다. 내수 회복을 위해 금리를 낮추면 환율과 물가 안정에 부담이 될 수 있고, 반대로 높은 금리를 유지하면...",
+    "published_at": "2026-12-13T21:12:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.222635+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N8",
+    "title": "[NZSI INDEX] 2026년 12월10일… 코스피 5,351선 반등 이후 미국 증시 급락...",
+    "url": "https://www.the-today.com/news/articleView.html?idxno=95016",
+    "description": "원·달러 환율은 전 거래일보다 1.3원 상승한 1,321.20원으로 주간 거래를 마쳤다. 국내 증시가 반도체... 관점에서 한국 증시의 투자 매력도를 평가해야 한다 외국인 투자자의 관점에서 보면 미국의 기준금리가 4....",
+    "published_at": "2026-12-13T05:12:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.222635+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N9",
+    "title": "[NZSI INDEX] 2026년 12월11일… 코스피 5.36% 급락, 변동성이 큰 주식시...",
+    "url": "https://www.the-today.com/news/articleView.html?idxno=95018",
+    "description": "반면 한국 증시 마감 이후 개장한 미국 증시는 나스닥과 S&P500이 반등하며 혼조세를 나타냈다. NZSI INDEX는... 금리와 환율, 산업구조, 기술 발전, 기업의 경쟁력 및 글로벌 자본의 이동 방향은 끊임없이 변화하기...",
+    "published_at": "2026-12-13T05:12:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.222635+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N10",
+    "title": "코스피 5.36% 흔든 AI 데이터센터 자금난…반도체 수급 향방은",
+    "url": "https://www.g-enews.com/view.php?ud=202612130542527342fbbec65dfb_1",
+    "description": "코스닥지수는 3.53% 내린 707.88에 마감했고 원·달러 환율은 오후 3시 30분 주간 거래 종가 기준 6.5원 오른 1327.7원을 기록했다. 메모리 공급망 연결 경로와 반등 조건 한국 증시가 10일(현지시각) 마감한 미국 필라델피아...",
+    "published_at": "2026-12-12T21:10:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.222635+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N11",
+    "title": "반쪽짜리 반등…외국인 7일째 매도에 수급 불안 [어제장 오늘장]",
+    "url": "https://biz.sbs.co.kr/article_hub/20000352767?division=NAVER",
+    "description": "실적과 전망을 내놨는데요. 오늘(15일) 우리시장이 이 실적을 어떻게 소화할지, 어제 장 복기하면서 오늘 장 투자 포인트 짚어보겠습니다. 코스피, 하루만에 5100선을 되찾았습니다. 1.32% 오른 5131포인트. 하락 종목보다...",
+    "published_at": "2026-12-14T23:36:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.358315+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     },
+     {
+      "market": "KR",
+      "symbol": "068270"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N12",
+    "title": "오라클 깜짝 실적에도 AI 투자 불안…코스피 촉각",
+    "url": "https://www.kbmaeil.com/article/20261215500041",
+    "description": "커질 전망이다. 다만 미국 오라클이 시장 예상치를 웃도는 실적을 발표하면서 코스피의 추가 반등 여부에 관심이 쏠린다. 14일 코스피는 전 거래일보다 66.92포인트(1.32%) 오른 5131.24에 거래를 마쳤다. 미국과 이란의...",
+    "published_at": "2026-12-14T23:28:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.358315+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N13",
+    "title": "코스피, 美 반도체주 하락 영향 받을까?",
+    "url": "https://www.straightnews.co.kr/news/articleView.html?idxno=317694",
+    "description": "오라클은 장 마감 후 시장 기대를 웃도는 분기 매출과 향후 실적 전망을 제시했고, 주가는 시간 외... 전날 코스피는 전 거래일보다 1.32%(66.92포인트) 오른 5131.24에 마감했다. 직전 거래일인 11일 5.36% 급락한 뒤 일부...",
+    "published_at": "2026-12-14T23:26:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.358315+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N14",
+    "title": "하나증권 \"K뷰티, 내년 반도체 제치고 수출 증가율 1위 가능성\"",
+    "url": "http://www.popcornnews.net/news/articleView.html?idxno=144112",
+    "description": "있다\"고 전망했다. 실적 성장에도 불구하고 주가가 저평가된 만큼 내년 주가 상승률 역시 코스피를 웃돌 것으로 내다봤다. 박종대 하나증권 연구원은 이날 발간한 보고서에서 \"지난 10~11월 국내 화장품 수출액이 전년...",
+    "published_at": "2026-12-14T23:24:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.358315+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N15",
+    "title": "[증시전망대] 오라클 '깜짝 실적'에도 AI 투자 불안…코스피, 반등 이어...",
+    "url": "http://www.newsroad.co.kr/news/articleView.html?idxno=69531",
+    "description": "웃도는 실적과 매출 전망을 내놓으며 투자심리의 새로운 변수로 떠올랐다. 14일(현지시간) 뉴욕증시는 장... 14일 코스피는 전 거래일보다 66.92포인트(1.32%) 오른 5,131.24에 마감하며 5,100선을 회복했다. 미·이란 전쟁...",
+    "published_at": "2026-12-14T23:22:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.358315+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N16",
+    "title": "[오늘 증시]오라클 호실적…코스피 반등할까",
+    "url": "http://www.kjdaily.com/article.php?aid=1797289958695458276",
+    "description": "것으로 전망된다. 다만 인공지능(AI) 인프라 투자 위축 우려 속에 오라클이 시장 예상을 웃도는 실적을 발표하면서 전날의 반등세를 이어갈 수 있을지 주목된다. 전날 코스피는 전 거래일보다 66.92포인트(1.32%) 오른 5...",
+    "published_at": "2026-12-14T23:16:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.358315+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N17",
+    "title": "[마켓뷰] 오라클 호실적에도 여전한 AI 투자 우려…코스피 향방은",
+    "url": "https://www.yna.co.kr/view/AKR20261215025500008?input=1195m",
+    "description": "15일 코스피가 약세 압력 속에 출발할 것으로 전망된다. 다만, AI 인프라 투자 관련 우려의 시금석으로 꼽혀온 오라클이 시장 기대를 웃도는 실적을 발표함에 따라 국내 증시가 전날의 반등세를 이어갈 수 있을지에...",
+    "published_at": "2026-12-14T23:09:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.358315+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N18",
+    "title": "[오늘의 증시]美 기술주 급락에 코스피도 하락 출발하나…오라클 호실적...",
+    "url": "https://www.newsis.com/view/NISX20261215_0003908806",
+    "description": "긍정적인 실적 전망을 제시하면서 시간외 거래에서 4% 넘게 상승했다. 전날 국내 증시는 유가와 금리 하락에 따른 위험자산 선호 심리 회복에 반등했다. 한국거래소에 따르면 지난 14일 코스피는 전 거래일 대비...",
+    "published_at": "2026-12-14T22:42:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.358315+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N19",
+    "title": "코스피, 저가 매수에 1.3% 반등…실적 발표 경계감 [마켓 프리뷰]",
+    "url": "https://biz.sbs.co.kr/article_hub/20000352754?division=NAVER",
+    "description": "- 코스피, 지난주 5%대 급락 딛고 5130선 마감 - 외인·개인 매도 우위…외인 7거래일 연속 '팔자' - 기관... 23%↑ 마감 - 삼성전자 4분기 실적 전망 '실망'…장중 하락 전환 - 삼성전자, 2027년 HBM 물량 목표 가격 협상 종료...",
+    "published_at": "2026-12-14T22:33:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.358315+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N20",
+    "title": "오라클에 안도·앤트로픽에 열광...월가의 AI 투자 공식 '이렇게' 바뀌었...",
+    "url": "https://www.ytn.co.kr/_ln/0102_202612150733590260",
+    "description": "◆ 김우성 : '코스피 저평가되어 있다'라는 게 또 이재명 대통령 입에서 나왔잖아요. 미리 당겨서 얘기해 볼까요? 이렇게 보면 사실 우리도 실적 전망, 미리 계약된 물량 상황 다 괜찮은데 '왜 주식이 이렇지'라고 나왔고요....",
+    "published_at": "2026-12-14T22:33:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.358315+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": null
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N21",
+    "title": "KB손해보험 자동차보험 1위…전체 브랜드 빅데이터 14.68% 감소",
+    "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=513651",
+    "description": "보험이 유일했다. 6위부터 12위까지는 악사손해보험, 메리츠화재, 한화손해보험, 하나손해보험, 롯데손... 기업의 주가나 실적을 직접 설명하는 지표는 아니다. 투자자들은 자동차보험 손해율과 보험손익...",
+    "published_at": "2026-12-13T21:52:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.564860+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "000400"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N22",
+    "title": "‘주가 하락’에 자본 완충력 약화...보험사, 킥스 관리 부담 커졌다",
+    "url": "https://www.ekn.kr/web/view.php?key=20261213023212454",
+    "description": "주가 하락으로 위험액 측정대상이 축소되면서 주식위험액이 16조1000억원 줄어든 영향이다. 그러나... 롯데손해보험은 경과조치 적용 전 기준 121.1%로 낮아졌지만, 신한금융그룹이라는 '둥지'로 들어가면서 부담을...",
+    "published_at": "2026-12-13T08:10:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.564860+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "000400"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N23",
+    "title": "[2026 금융결산] '순익 20조' 눈앞에 둔 4대 지주…'AI 해킹·ELS·금리' 명...",
+    "url": "https://www.m-i.kr/news/articleView.html?idxno=2029884",
+    "description": "매일일보 = 박인철 기자   |  올해 국내 4대 금융지주(KB·신한·하나·우리)가 역대 최대 실적을 바탕으로... 외형 확장 행보도 이어져 신한금융은 롯데손해보험(6933억원)을 인수하며 비은행 수익 기반을 보강했고...",
+    "published_at": "2026-12-13T00:58:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.564860+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "000400"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N24",
+    "title": "흥국화재, 후순위채 발행서 주문액 목표 미달 '수모' …기초체력 떨어진...",
+    "url": "http://www.nongaek.com/news/articleView.html?idxno=97811",
+    "description": "따른 실적 적자 전환과 자본의 질 저하 등 복합적인 펀더멘털 리스크를 꼽는다. 3분기 누적 적자 전환과... 흥국화재와 롯데손해보험, 하나손해보험 등 3곳을 지목했다. 후순위채는 '보완자본'으로만 인정돼 기본자본...",
+    "published_at": "2026-12-11T03:52:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.564860+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "000400"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N25",
+    "title": "손해보험 관련주 일제히 하락…현대해상·삼성화재 코스피 약세에 촉각",
+    "url": "https://www.cbci.co.kr/news/articleView.html?idxno=635450",
+    "description": "상대적으로 낙폭이 제한적인 DB손해보험과 롯데손해보험 역시 하락권에 머물고 있다. 11일 오전... 코스피와 코스닥의 투자심리 회복 여부는 손해보험 관련주의 단기적인 주가 흐름에도 영향을 미칠 수 있다....",
+    "published_at": "2026-12-11T02:26:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.564860+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "000400"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N26",
+    "title": "보험사 가용자본 석 달 새 27조원 줄었다…기본자본 취약사 더 흔들려",
+    "url": "https://thetracker.co.kr/View.aspx?No=4352495",
+    "description": "주가 하락에 따른 보유 자산의 평가손실이 실적 개선 효과를 넘어선 것이다. 요구자본도... 롯데손해보험도 152.5%로 9.4%p 하락했다. 반면 하나손해보험은 194.1%로 41.9%p 상승했다. 대형사 중에서는 삼성생명...",
+    "published_at": "2026-12-10T07:11:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.564860+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "000400"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N27",
+    "title": "[금융家] 보험 ⑮ㅣ 지급여력비율 하락·개인정보 유출…보험업계 건전...",
+    "url": "https://www.cbci.co.kr/news/articleView.html?idxno=635061",
+    "description": "롯데손해보험은 152.5%로 전분기 대비 9.4%포인트 낮아졌다. 반면 DB손보(212.0%), 현대해상(210.4%), KB손해보험... 보험사에는 단기 판매실적에 치중하는 성과 중심 문화를 지양하고, GA에 대한 판매위탁 위험을 철저히...",
+    "published_at": "2026-12-10T02:22:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.564860+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "000400"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N28",
+    "title": "한미반도체 공매도 657억·심텍 255억…평균 비중은 하락",
+    "url": "http://www.kjdaily.com/article.php?aid=1796915139695158276",
+    "description": "주가는 1.08% 상승했다. 3~5위는 엠에스오토텍(19.59%), 케이아이엔엑스(18.32%), 아이센스(18.18%) 순이다. 6위... 이번 분석은 날짜별 공매도 비중 상위 종목을 대상으로 한 것으로 시장 전체의 공매도 거래실적과는...",
+    "published_at": "2026-12-10T15:08:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.683546+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "093320"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N29",
+    "title": "미국 IT서비스주 일제히 들썩…삼성SDS·LG CNS 매수 온기 가득할까",
+    "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=512317",
+    "description": "케이아이엔엑스와 가비아, 오픈베이스, 한싹 등이 클라우드 및 네트워크 인프라, 보안 관련 종목으로 거론된다. 다만 사업 영역과 매출 구조가 각각 다른 만큼 단순히 해외 기업의 주가 상승만으로 국내 기업의 실적...",
+    "published_at": "2026-12-08T22:28:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.683546+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "093320"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N30",
+    "title": "온라인 넘어 대형마트·유럽까지…달바글로벌·에이피알 상승랠리 탄력",
+    "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=513746",
+    "description": "해외 매출 비중과 신제품 판매 추이, 영업이익률 유지 여부가 향후 주가 흐름을 결정할 주요 변수다.... 중요한 실적 변수다. 아로마티카와 바이오비쥬, 뷰티스킨 등도 각각 브랜드 경쟁력과 제품 차별화, 해외 판로 확대...",
+    "published_at": "2026-12-14T01:16:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.803757+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "489460"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N31",
+    "title": "차익실현 매물에 흔들린 화장품주…코스맥스·한국콜마, 실적 뒷심 이어...",
+    "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=513341",
+    "description": "글로벌 유통망 확대와 수출 성장이라는 중장기 호재에도 단기적으로는 종목별 실적과 수급에 따라 주가... 이 밖에 바이오비쥬와 아모레퍼시픽홀딩스3우C는 보합권에서 움직이고 있다. 반면 하락 종목은 브랜드와 제조...",
+    "published_at": "2026-12-11T04:12:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.803757+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "489460"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N32",
+    "title": "뷰티 디바이스·글로벌 브랜드 투톱 시동…에이피알·아모레퍼시픽 강세...",
+    "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=512862",
+    "description": "화장품 제조업체들의 주가도 상승하고 있다. 한국콜마와 코스맥스는 각각 강세를 보이고 있다. 두 기업은... 코리아나, 바이오비쥬, 졸스, 코디, 메디앙스 등은 약세를 나타내고 있다. 뷰티스킨과 엔에프씨, 노드메이슨...",
+    "published_at": "2026-12-10T01:18:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.803757+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "489460"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N33",
+    "title": "미국·일본 넘어 이번엔 인도다…K-뷰티 영토 확장에 한국콜마·코스맥...",
+    "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=512488",
+    "description": "글로벌 소비 트렌드와 국가별 수출 환경, 신제품 흥행 여부에 따라 기업별 실적과 주가 흐름이 달라지는... 향후 실적을 좌우할 변수로 꼽힌다. 반면 제로투세븐과 바이오비쥬, 현대퓨처넷, 이노진, 아이패밀리에스씨...",
+    "published_at": "2026-12-09T04:14:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.803757+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "489460"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N34",
+    "title": "타임X·애드바이오텍 반전 전략 통했다…지속성은 ‘미지수’[바이오맥...",
+    "url": "https://www.edaily.co.kr/News/Read?newsId=01754806645676880&mediaCodeNo=257&utm_source=naver&utm_medium=referral&utm_campaign=news_syndication&utm_content=original_article",
+    "description": "청담글로벌 계열사인 바이오비쥬와 바이슈코가 출자한 투자조합과 손잡고 총 180억원 규모(지분 41.73%)로... 연결 실적 개선으로 이어질지는 좀 더 지켜봐야 한다는 평가가 지배적이다. 와이바이오로직스 최근 주가...",
+    "published_at": "2026-12-08T22:32:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.803757+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "489460"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N35",
+    "title": "[마켓프리뷰] 오라클 호실적에도 반도체주 약세…SK하이닉스 수급 공백...",
+    "url": "https://www.ajunews.com/view/20261215081446721",
+    "description": "55%), 셀트리온(-0.22%), KB금융(-0.49%), 삼성생명(-1.17%) 등 주요 시가총액 상위 종목도 일제히 약세를... 오라클 주가는 실적 발표 직후 시간외 거래에서 3~4%대 상승했으나 이후 강보합권으로 상승폭을 축소했다....",
+    "published_at": "2026-12-14T23:16:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.924992+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "068270"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N36",
+    "title": "셀트리온 허가·에이비엘 임상까지…바이오주 연달아 훈풍 [줍줍 리포트...",
+    "url": "https://www.sedaily.com/article/20126490?ref=naver",
+    "description": "15일 한국거래소에 따르면 전날 셀트리온의 주가는 직전 거래일 대비 9000원(4.14%) 오른 22만 6500원에... 따른 실적 변동성도 줄일 수 있을 것으로 보인다. 김승민 미래에셋증권 연구원은 “신규 진입자가 늘지만...",
+    "published_at": "2026-12-14T21:31:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.924992+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "068270"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N37",
+    "title": "장 초반 반등도 소용없었다…뉴욕증시 다시 급락, 국내 반도체주 비상",
+    "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=514061",
+    "description": "단기적으로는 투자심리 악화에 따른 조정을 받더라도 실적과 수주가 뒷받침되는 기업은 상대적으로 빠른... 통신 분야의 SK텔레콤과 KT, 음식료 업종의 KT&G와 오리온, 의약품 분야의 삼성바이오로직스와 셀트리온 등이...",
+    "published_at": "2026-12-14T21:26:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.924992+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "068270"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N38",
+    "title": "美 반도체 레버리지 ETF 9.8%↑…코스닥150·바이오 ETF 강세",
+    "url": "http://www.kjdaily.com/article.php?aid=1797262095695351276",
+    "description": "삼성바이오로직스와 셀트리온도 각각 5.04%, 4.14% 상승했다. 코스피 제약 업종은 4.59% 올랐다. 코스피와 코스닥의 주요 바이오·제약주가 동반 강세를 보인 가운데 관련 ETF도 상승률 상위권에 집중됐다....",
+    "published_at": "2026-12-14T15:32:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.924992+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "068270"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N39",
+    "title": "엔키화이트햇·샌즈랩·한국전자인증 상한가…보안주 급등",
+    "url": "http://www.kjdaily.com/article.php?aid=1797261670695452276",
+    "description": "이날 코스피시장에서 삼성바이오로직스와 셀트리온이 각각 5.04%, 4.14% 상승했다. 코스닥시장에서도 알테오젠과 삼천당제약이 각각 8.42%, 5.72% 오르는 등 주요 제약·바이오주가 동반 반등했다. ◇클래시스 20.91...",
+    "published_at": "2026-12-14T15:24:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.924992+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "068270"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N40",
+    "title": "[마감시황] 코스피, 급락 하루 만에 1.32% 반등…외국인 7거래일 연속 순...",
+    "url": "https://www.polinews.co.kr/news/articleView.html?idxno=750708",
+    "description": "다만 외국인이 7거래일 연속 순매도에 나선 데다 미국 주요 인공지능(AI)·반도체 기업의 실적 발표를... SK스퀘어(1.03%), LG에너지솔루션(4.85%), 삼성바이오로직스(5.04%), 삼성전기(2.12%), 셀트리온(4.14%) 등은...",
+    "published_at": "2026-12-14T12:11:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.924992+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "068270"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N41",
+    "title": "삼성전자 거래대금 3.2%↓·SK하이닉스 13.2%↓",
+    "url": "http://www.kjdaily.com/article.php?aid=1797249731695451276",
+    "description": "정규장 주가는 전 거래일보다 2만6천원(2.23%) 오른 119만1천원에 마감했다. 2위 삼성전자의 거래대금은... ◇제약·바이오 거래 확대…알테오젠·에이비엘바이오 상위 50위 진입 16위 셀트리온의 거래대금은 전...",
+    "published_at": "2026-12-14T12:04:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.924992+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "068270"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N42",
+    "title": "[마감] 실적은 적자인데…삼성전자 '리벨리온 투자'에 관련주 급등",
+    "url": "http://www.hansbiz.co.kr/news/articleView.html?idxno=893909",
+    "description": "관련주가 급등했다. 한국거래소에 따르면 이날 코스피는 전 거래일보다 66.92포인트(1.32%) 오른 5131.24에... 12%), 셀트리온(4.14%) 등은 올랐다. 코스닥지수는 전 거래일보다 26.29포인트(3.71%) 오른 734.17에 장을...",
+    "published_at": "2026-12-14T09:48:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.924992+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "068270"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N43",
+    "title": "“코스피 팔고 코스닥 담은 외국인”…코스피 1.3%·코스닥 3.7% 상승 마...",
+    "url": "https://www.ddaily.co.kr/page/view/2026121416011562101",
+    "description": "지난 주말 미국 뉴욕증시에서 기술주가 반등한 것이 국내 증시에 호재로 작용했다. 11일(현지시간)... 삼성바이오로직스(5.04%)와 LG에너지솔루션(4.85%), 셀트리온(4.14%), 삼성전기(2.12%) 등이 강세를 보였다. 반면...",
+    "published_at": "2026-12-14T09:12:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:25.924992+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "068270"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N44",
+    "title": "[KFT 모닝 브리프] 2026.12.15 — 오늘 꼭 알아야 할 국내외 경제뉴스",
+    "url": "https://www.fntimes.com/html/view.php?ud=202612150708518144141825007d_18",
+    "description": "기술주가 약세였다. AI 투자 비용을 시장이 어떻게 평가하는지는 17일 마이크론 실적에서 한 번 더... ⑧ [기업·M&A] 조원태, 한진칼 최대주주 탈환…호반과 지분 격차 좁아 조원태 한진칼 회장 측이 장외매수로...",
+    "published_at": "2026-12-14T22:28:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:26.145605+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "002320"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N45",
+    "title": "[마켓펄스] 외국인 '7거래일 연속 매도'...수급 부담 속 저가 매수에 코...",
+    "url": "https://www.ntoday.co.kr/news/articleView.html?idxno=131664",
+    "description": "다만 공급 제약 노이즈가 지속되는 가운데 오라클, 마이크론 등 실적 발표와 미국 생산자물가지수(PPI)... 특징주로는 옛 한진해운 지주사 유수홀딩스가 상한가로 마감했다. 이날 금융감독원 전자공시시스템에...",
+    "published_at": "2026-12-14T08:22:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:26.145605+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "002320"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N46",
+    "title": "70년 상장사 막 내리는 유수홀딩스는 어떤 곳… 韓 해운업 격랑의 축",
+    "url": "https://biz.chosun.com/industry/company/2026/12/14/K34NMW3GLFGP7FFIP2XM7NWHUM/?utm_source=naver&utm_medium=original&utm_campaign=biz",
+    "description": "한때 한진해운 이끌던 최 회장, 호황 베팅 실패·파산 경영 완전 퇴장은 아직… 유수홀딩스 회장직 유지 옛... 단기 실적과 주가 압박에서 벗어나 장기적 관점의 투자로 경쟁력을 제고한다는 이유다. 이로써...",
+    "published_at": "2026-12-14T08:09:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:26.145605+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "002320"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N47",
+    "title": "[2026 취재後] 부산에 둥지 튼 HMM…새주인 찾기는 언제쯤?",
+    "url": "http://www.newsdream.kr/news/articleView.html?idxno=124356",
+    "description": "최근 주가도 눈에 띄게 올랐다. 실적 발표 직전 거래일인 지난달 11일 2만 원이었던 HMM 주가는 14일 종가... 반면, 해진공은 2017년 한진해운 파산 이후 국내 해운산업 재건을 목적으로 2018년 7월 출범한 기관으로...",
+    "published_at": "2026-12-14T07:58:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:26.145605+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "002320"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N48",
+    "title": "[성공예감] 반 토막 코스피, 바닥권일까? 외국인 수급·금값·저PBR 총점...",
+    "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8738006&ref=A",
+    "description": "반대로 많이 산 주식은 삼성SDI, 한진칼, 한화에어로스페이스, 셀트리온. 이렇게 좀 달라지는 거 좀 어떤... 2028년 실적 전망치가 좀 내려가는 것도 있기는 한데 그런데 또 이게 파장이 더 커지나가 아니라 그럼 지금 주가는...",
+    "published_at": "2026-12-14T05:52:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:26.145605+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "002320"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N49",
+    "title": "한진칼 18만원 아래로 밀려…3분기 영업이익 119억원",
+    "url": "https://www.job-post.co.kr/news/articleView.html?idxno=245044",
+    "description": "14일 오후 1시 58분 기준 유가증권시장에서 한진칼 주가는 시세표 기준 전 거래일보다 5,600원(3.06%) 내린... 한진칼은 대한항공 등이 속한 그룹의 지주회사다. 항공사의 노선별 여객·화물 운송 실적과 지주회사의...",
+    "published_at": "2026-12-14T05:10:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:26.145605+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "002320"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N50",
+    "title": "'유가 급락에 엔저' 항공株 투심↑…대한·제주항공 신고가",
+    "url": "https://www.mt.co.kr/stock/2026/12/14/2026121411201586235",
+    "description": "국제유가 급락과 엔화 약세로 항공사들의 실적 기대감이 커지면서 14일 항공주가 급등했다. 대한항공... 항공업 실적 회복과 더불어 한진 계열 항공사 간 합병에 따른 시장구도 변화를 기반으로 항공업종 투자...",
+    "published_at": "2026-12-14T04:39:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:26.145605+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "002320"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N51",
+    "title": "삼성전자, 리벨리온에 2655억 투자…국산 AI칩 ‘동맹’ 속도",
+    "url": "https://www.sedaily.com/article/20126301?ref=naver",
+    "description": "양산·수출 실적 경쟁에 돌입했다. 리벨리온은 영국·일본 기업에 랙 시스템을 공급하고 엔비디아... 재무구조 개선 속도와 한진칼 경영권 분쟁 향방이 통합 항공사 주가의 주요 변수로 떠오를 전망이다.",
+    "published_at": "2026-12-14T01:37:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:26.145605+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "002320"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N52",
+    "title": "고환율·고유가 족쇄 풀리나…대한항공·진에어 주가 들썩",
+    "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=513708",
+    "description": "향후 노선 확대와 운항 효율 개선이 실제 실적 증가로 이어지는지가 관건이다. 대형 항공사인 대한항공 역시... 우선주인 대한항공우와 한진칼우도 장중 상승세를 나타내고 있다. 우선주는 보통주와 주가 흐름이 다르게...",
+    "published_at": "2026-12-14T00:20:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:26.145605+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "002320"
+     }
+    ],
+    "full_text": false
+   },
+   {
+    "id": "N53",
+    "title": "2주 연속 ‘검은 금요일’…이번 주 산타랠리 가능할까 [어제장 오늘장...",
+    "url": "https://biz.sbs.co.kr/article_hub/20000352481?division=NAVER",
+    "description": "그런데 우리 증시가 문을 닫은 뒤, 뉴욕증시에서는 국제유가가 하락했고, 다행히 반도체주가 반등했습니다.... 한화에어로스페이스와 한진칼에도 매수세가 유입됐습니다. 기관은 AI관련주 안에서도 선별적인 매수에...",
+    "published_at": "2026-12-13T23:38:00+00:00",
+    "retrieved_at": "2026-12-15T00:11:26.145605+00:00",
+    "scopes": [
+     {
+      "market": "KR",
+      "symbol": "002320"
+     }
+    ],
+    "full_text": false
+   }
+  ],
+  "queries": [
+   {
+    "market": "KR",
+    "symbol": null,
+    "query": "한국 증시 금리 환율",
+    "accepted": 10,
+    "search_total": 16694,
+    "limit": 10
+   },
+   {
+    "market": "KR",
+    "symbol": null,
+    "query": "코스피 실적 전망",
+    "accepted": 10,
+    "search_total": 60531,
+    "limit": 10
+   },
+   {
+    "market": "KR",
+    "symbol": "000400",
+    "query": "롯데손해보험 실적 주가",
+    "accepted": 7,
+    "search_total": 2206,
+    "limit": 10
+   },
+   {
+    "market": "KR",
+    "symbol": "093320",
+    "query": "케이아이엔엑스 실적 주가",
+    "accepted": 2,
+    "search_total": 822,
+    "limit": 10
+   },
+   {
+    "market": "KR",
+    "symbol": "489460",
+    "query": "바이오비쥬 실적 주가",
+    "accepted": 5,
+    "search_total": 312,
+    "limit": 10
+   },
+   {
+    "market": "KR",
+    "symbol": "068270",
+    "query": "셀트리온 실적 주가",
+    "accepted": 10,
+    "search_total": 46552,
+    "limit": 10
+   },
+   {
+    "market": "KR",
+    "symbol": "002320",
+    "query": "한진 실적 주가",
+    "accepted": 10,
+    "search_total": 26108,
+    "limit": 10
+   }
+  ],
+  "errors": [],
+  "complete": true,
+  "coverage": "네이버 검색 상위 최신 10건/검색어, 최근 7일의 제목·요약만. 기사 전문·공시·미국 영어 원자료 미확인.",
+  "error": null
+ },
+ "llm_reviews": {
+  "claude-opus-5-5": {
+   "provider": "Claude",
+   "model": "claude-opus-5-5",
+   "requested_model": "claude-opus-5-5",
+   "created_at": "2026-12-15T00:12:33+00:00",
+   "markets": [
+    {
+     "market": "KR",
+     "stance": "caution",
+     "reason": "Python 시장 지표는 진입 허용(allow_entries true, MA60 상회 비율 약 50%)입니다. 다만 기사들은 변동성이 크다고 전합니다. 12/11 코스피가 5.36% 급락했고, 12/14에는 1.32% 반등해 5131.24에 마감했습니다. 외국인은 7거래일 연속 순매도 중입니다. 미·유럽·일본의 긴축 예고와 엔화·금리 변수가 있고, AI 인프라 투자 우려도 남아 있습니다. 오라클은 호실적을 냈으나 15일 약세 출발 전망이 나왔고, 17일 마이크론 실적이 변수로 거론됩니다. 근거는 검색 요약뿐이며 기사 전문·공시는 확인하지 못했습니다.",
+     "source_ids": [
+      "N1",
+      "N4",
+      "N7",
+      "N10",
+      "N11",
+      "N12",
+      "N17",
+      "N44"
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "market": "KR",
+     "symbol": "000400",
+     "decision": "review",
+     "reason": "긍정 근거: 신한금융이 인수했다는 보도가 있고, 그룹 편입으로 자본 부담이 완화될 수 있다는 기사의 주장이 있습니다. 반대 근거: 지급여력비율(K-ICS)이 152.5%로 전분기보다 9.4%p 하락했고, 경과조치 전 기준은 121.1%입니다. 기본자본 취약사로 지목됐다는 보도도 있습니다. 자동차보험 브랜드 빅데이터 순위는 실적 지표가 아닙니다. 모두 요약 기반이며 공시는 확인하지 못했습니다.",
+     "catalyst": "미확인(4주 내 날짜가 특정된 사건이 입력에 없음)",
+     "invalidation": "지급여력비율 추가 하락 보도, 후순위채 등 자본확충 차질, 인수 관련 부정적 변수가 확인되면 회피로 전환합니다.",
+     "source_ids": [
+      "N22",
+      "N23",
+      "N24",
+      "N26",
+      "N27"
+     ]
+    },
+    {
+     "market": "KR",
+     "symbol": "093320",
+     "decision": "review",
+     "reason": "클라우드·네트워크 인프라 관련주로 거론됐습니다. 그러나 해당 기사도 해외 기업 주가 상승이 국내 실적으로 이어진다고 보기 어렵다고 단서를 달았습니다. 특정일 공매도 비중이 18.32%로 상위였다는 보도는 수급상 부담 요인입니다. 회사 고유의 실적·사업 뉴스는 입력에 없습니다.",
+     "catalyst": "미확인",
+     "invalidation": "공매도 비중이 높은 상태가 이어지면서 주가가 MA20(173300) 아래로 이탈하거나, AI 인프라 투자 우려가 확대되면 회피를 검토합니다.",
+     "source_ids": [
+      "N28",
+      "N29"
+     ]
+    },
+    {
+     "market": "KR",
+     "symbol": "489460",
+     "decision": "review",
+     "reason": "20일 모멘텀이 약 25%로 강합니다. 하지만 기사 대부분은 K뷰티 업종 기사에서 종목명이 나열된 수준입니다. 요약상 보합·약세로 언급된 날도 있습니다. 계열사 투자조합을 통한 타사 지분 출자 보도가 있으나, 실적 기여는 지켜봐야 한다는 평가입니다. 회사 고유의 실적 근거는 부족합니다.",
+     "catalyst": "미확인",
+     "invalidation": "급등 뒤 차익실현으로 MA20(17404)을 이탈하거나, 계열 출자 관련 부정적 보도가 나오면 회피로 전환합니다.",
+     "source_ids": [
+      "N30",
+      "N31",
+      "N32",
+      "N34"
+     ]
+    },
+    {
+     "market": "KR",
+     "symbol": "068270",
+     "decision": "review",
+     "reason": "긍정 근거: 12/14 주가가 4.14% 올라 226500원을 기록했고, 제약·바이오 업종이 동반 강세였습니다. '허가' 관련 보도도 있습니다. 반대 근거: 허가 대상과 내용은 요약만으로 확인할 수 없습니다. 15일 프리뷰에서는 약세 종목으로 언급됐습니다. 상승이 시장 반등과 업종 순환에 따른 것일 수 있습니다. 공시는 확인하지 못했습니다.",
+     "catalyst": "미확인(허가 세부 내용과 날짜는 원자료 확인 필요)",
+     "invalidation": "허가 내용이 실적에 미치는 영향이 제한적으로 확인되거나, 주가가 MA20(217000) 아래로 되돌아가면 판단을 철회합니다.",
+     "source_ids": [
+      "N35",
+      "N36",
+      "N38",
+      "N40"
+     ]
+    },
+    {
+     "market": "KR",
+     "symbol": "002320",
+     "decision": "review",
+     "reason": "검색 결과가 주로 한진칼, 유수홀딩스, HMM, 항공주에 관한 기사입니다. 종목 (주)한진을 직접 다룬 근거가 아니어서 증거에서 제외했습니다. 한진칼 경영권 이슈와의 연관성은 미확인입니다. 뉴스상 판단 근거가 부족하고, 가격 모멘텀만 확인됩니다.",
+     "catalyst": "미확인",
+     "invalidation": "(주)한진에 직접 관련된 부정적 공시·보도가 확인되거나, 주가가 MA20(20494.5)을 하회하면 회피를 검토합니다.",
+     "source_ids": []
+    }
+   ],
+   "input_sha256": "8165781c2efd65d6d35fbba3b839bca594bde10058c67e9d2113fc204eb17422",
+   "usage": {
+    "input_tokens": 17558,
+    "output_tokens": 2945
+   },
+   "error": null,
+   "attempts": [
+    {
+     "attempt": 1,
+     "error": null,
+     "usage": {
+      "input_tokens": 17558,
+      "output_tokens": 2945
+     }
+    }
+   ]
+  },
+  "gpt-6.1-sol": {
+   "provider": "GPT",
+   "model": "gpt-6.1-sol",
+   "requested_model": "gpt-6.1-sol",
+   "created_at": "2026-12-15T00:13:10+00:00",
+   "markets": [
+    {
+     "market": "KR",
+     "stance": "caution",
+     "reason": "입력 시장지표는 신규 진입 허용 상태이며 60일선 상회 비중은 약 50.5%다. 그러나 검색 요약은 12월 11일 급락 이후 14일 반등에도 외국인 순매도가 7거래일 이어졌다고 보도한다. AI 투자 불안과 금리·환율 변동성도 부담이다. 반등만으로 추세 회복을 단정하기 어렵다. 기사 전문·공시를 확인하지 않았으며 보도 내용은 독립 검증된 사실이 아니다. 기존 Python 위험 제한·보유 20거래일/28일·투자금 한도는 유지한다.",
+     "source_ids": [
+      "N9",
+      "N19",
+      "N17",
+      "N7"
+     ]
+    }
+   ],
+   "candidates": [
+    {
+     "market": "KR",
+     "symbol": "000400",
+     "decision": "review",
+     "reason": "검색 요약은 신한금융의 인수를 보도해 자본 지원 기대를 시사하지만, 인수 조건·완료 여부는 공시로 확인되지 않았다. 지급여력비율은 152.5%, 경과조치 적용 전은 121.1%라는 보도가 있어 산정 기준을 구분해야 한다. 자본 완충력 약화 우려가 있어 인수 보도만으로 긍정 판단하기 어렵다.",
+     "catalyst": "향후 4주 내 인수 진행·완료 공시와 자본확충 계획, 동일 기준 지급여력비율 확인. 관련 사건의 예정일은 미확인.",
+     "invalidation": "인수 무산·지연이나 동일 기준 지급여력비율 추가 하락, 주주 희석을 수반하는 자본조달이 확인되면 긍정 기대를 철회한다.",
+     "source_ids": [
+      "N22",
+      "N23",
+      "N26",
+      "N27"
+     ]
+    },
+    {
+     "market": "KR",
+     "symbol": "093320",
+     "decision": "review",
+     "reason": "클라우드·네트워크 인프라 관련 종목으로 언급되지만 회사 고유의 신규 계약이나 실적 개선 근거는 제공되지 않았다. 해외 IT서비스주 상승을 직접 수혜로 연결할 수 없다. 공매도 비중 18.32%라는 보도도 특정 일자 거래 비중으로, 누적 잔고나 향후 하락을 뜻하지 않는다.",
+     "catalyst": "향후 4주 내 회사 고유의 고객 계약·시설 가동·매출 기여 관련 공시 확인. 입력 자료상 확정된 사건과 날짜는 미확인.",
+     "invalidation": "회사 고유 공시로 매출 기여가 확인되면 근거 부족 판단을 재검토한다. 반대로 계약 취소나 가동 지연이 확인되면 검토 우선순위를 낮춘다.",
+     "source_ids": [
+      "N28",
+      "N29"
+     ]
+    },
+    {
+     "market": "KR",
+     "symbol": "489460",
+     "decision": "review",
+     "reason": "해외 판로 확대 가능성이 언급되지만 대부분 업종 동향으로, 회사 고유의 수주·매출 증가는 확인되지 않는다. 투자조합 출자 관련 보도는 있으나 바이오비쥬의 실제 부담액과 연결 실적 효과는 불명확하다. 입력상 최근 20거래일 약 25.5% 상승해 기대 선반영과 변동성도 점검할 필요가 있다.",
+     "catalyst": "향후 4주 내 투자조합 출자 조건·자금 부담·거래 진행 상황과 회사 고유 해외 판매 계약 확인. 사건 예정일은 미확인.",
+     "invalidation": "추가 출자·보증 등 예상 밖 자금 부담이나 사업 일정 지연이 확인되면 긍정 기대를 철회한다. 반대로 구체적 계약과 매출 기여가 확인되면 재평가한다.",
+     "source_ids": [
+      "N30",
+      "N31",
+      "N34"
+     ]
+    },
+    {
+     "market": "KR",
+     "symbol": "068270",
+     "decision": "keep",
+     "reason": "검색 기사 제목에 허가 관련 호재가 제시되고, 요약의 12월 14일 종가와 상승률은 입력 가격 흐름과 부합해 뉴스 관점의 검토를 유지한다. 다만 허가 제품·국가·조건·사건 날짜는 요약에서 확인되지 않으며 업종 동반 반등의 영향도 있다. 실적 변동성 완화는 기사·분석가의 전망이다. keep은 매수 추천이 아니다.",
+     "catalyst": "향후 4주 내 허가 대상·지역·조건의 공식 발표와 출시·공급 일정 확인. 허가 사건 날짜 및 후속 일정은 미확인.",
+     "invalidation": "보도된 허가가 회사 공식 발표로 확인되지 않거나 정정되는 경우, 허가 조건이 상업화를 제약하거나 공급 일정이 지연되는 경우 검토 유지 판단을 철회한다.",
+     "source_ids": [
+      "N36",
+      "N38"
+     ]
+    },
+    {
+     "market": "KR",
+     "symbol": "002320",
+     "decision": "review",
+     "reason": "해당 종목 검색 결과는 한진칼·옛 한진해운·유수홀딩스·항공사 관련 내용으로, 한진(002320)의 직접 근거로 사용할 수 없다. 입력 가격 모멘텀은 양호하지만 이를 뒷받침하는 회사 고유 뉴스가 없어 4주 투자 촉매를 판단하기 어렵다. 관계없는 기사들은 증거와 인용에서 제외했다.",
+     "catalyst": "향후 4주 내 한진(002320) 자체의 물류 계약·택배 물동량·수익성·기업행동 관련 공식 자료 확인. 확정 사건과 날짜는 미확인.",
+     "invalidation": "한진(002320)에 직접 해당하는 계약·실적·기업행동 공시가 확보되면 근거 부족 판단을 재검토한다. 계약 해지나 수익성 악화가 확인되면 부정적으로 재평가한다.",
+     "source_ids": []
+    }
+   ],
+   "input_sha256": "8165781c2efd65d6d35fbba3b839bca594bde10058c67e9d2113fc204eb17422",
+   "usage": {
+    "input_tokens": 12949,
+    "output_tokens": 1517
+   },
+   "error": null,
+   "attempts": [
+    {
+     "attempt": 1,
+     "error": null,
+     "usage": {
+      "input_tokens": 12949,
+      "output_tokens": 1517
+     }
+    }
+   ]
+  }
+ }
+}
