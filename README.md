@@ -1,10 +1,20 @@
 # Alpha Signal Ledger
 
-A forward test of a rule-based Korean equity strategy and two LLM reviewers. Every KRX trading day the ledger records what the rules and the models said before prices move, and proves the time of each record with RFC 3161 timestamps from two independent authorities.
+A forward test of a rule-based Korean equity strategy and two LLM reviewers. Each trading day the ledger saves the rule output and the available model reviews, then requests RFC 3161 timestamps from two independent authorities. The return window starts at the next market open after the judgments and timestamps.
 
 Status: recording since 2026-11-23, public since 2026-12-09. Evaluation results are planned for May 2027. The evaluation was fixed and timestamped before the first record ([PREREGISTRATION.md](PREREGISTRATION.md)).
 
 한국어: [README.ko.md](README.ko.md)
+
+## Record coverage · 23 November to 14 December 2026
+
+| Check | Days out of 16 | Details |
+| --- | ---: | --- |
+| [Timestamp requirement](evaluation/EVALUATION.md) | 16 | DigiCert matched on 16 days and FreeTSA on 11. FreeTSA issued no matching stamp on 8 December and returned HTTP 500 on the next four record days. |
+| Complete GPT review | 16 | Five stocks per day |
+| Complete Claude review | 5 | Eight authentication failures and three rejected responses (24 and 25 November, 14 December) |
+
+Five days have paired model reviews. Missing answers remain missing. Run `python3 check_records.py --through 2026-12-14` to reproduce the counts, or omit the date to include later records. The check uses file hashes and stored timestamp summaries. Certificate verification is described below.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/timeline_dark.png">
@@ -24,7 +34,7 @@ Backtesting LLM stock calls on past news is unreliable: the model may already kn
 | LLM reviewers | Claude Opus 5.5 and GPT-6.1 Sol, same input, market stance and per-stock decision with cited sources |
 | News input | Naver News search, last 7 days, titles and summaries |
 | Scoring | Next open to the close after 5, 10 and 20 sessions, 0.6% round-trip cost, against an equal-weight benchmark |
-| Proof of time | SHA-256 of each record, timestamped by FreeTSA and DigiCert |
+| Proof of time | SHA-256 submitted to FreeTSA and DigiCert. At least one matching timestamp is required. |
 
 ## How it works
 
@@ -52,7 +62,7 @@ Once per KRX trading day, after the previous session's data is published:
 
 There is at most one record per trading day. A missed day stays missing; records are never back-filled or rewritten.
 
-**LLM targets.** The top 5 stocks with `price_eligible = True` (passes the stock rules) in rank order. The app's own news review covers at most 3 stocks from its watch list, which applies stricter tests (20-day traded value ≥ KRW 10 billion, stop width ≤ 8%) and is often empty in a weak market; it has been empty in every record so far. Selecting by the stock rules gives the models a sample every day.
+**LLM targets.** The models review up to five top-ranked stocks with `price_eligible = True`. The app separately selects up to three stocks from its watch list, which requires 20-day average traded value of at least KRW 10 billion and a stop width of at most 8%. The watch list contained stocks on 11 of the first 16 record days.
 
 **Answer check.** The frozen code rejects an answer whose markets or stocks differ from the input, or that cites sources not in the input. If an answer is rejected or the call fails, the recorder asks once more with the same input; if that fails too, the model has no judgment that day. Every attempt is stored in `attempts`, with the raw text of rejected answers.
 
@@ -80,7 +90,7 @@ A stock that passes every rule except the market filter is `price_eligible`. A s
   <img alt="Market filter in 2026: share of liquid KRX stocks above their 60-day average and their median 20-day return, with periods where entries were allowed shaded" src="docs/images/market_filter_light.png">
 </picture>
 
-The filter has been off since mid-October 2026 (last open on the 2026-10-12 close), so the strategy's buy list is empty in every record so far. The chart uses the same frozen function as the records; its values for each record's `as_of` equal the record's `market_context`.
+The chart shows the historical period printed below it. The first nonempty buy list appeared in the [11 December record](records/2026-12-11.json) using the 10 December close. It contained 49 candidates. The [14 December record](records/2026-12-14.json) had none. These counts describe signals before position sizing or execution.
 
 ## Evaluation
 
@@ -195,7 +205,7 @@ Checks run so far (by the author, 2026-11-23 to 11-26; no independent review yet
 - About 5 LLM targets per day, so the sample grows slowly.
 - The news input is search-result titles and summaries, not full articles.
 - One market (KRX).
-- The record started in a weak market; the strategy's buy list has been empty throughout.
+- Only one of the first 16 records had a nonempty buy list. The 49 candidates share one market date.
 - The frozen rule computes its signals on prices as traded, so a split or consolidation inside a stock's look-back window can move its rank. Kept as recorded: the record is of the rule as frozen.
 - Intervals come from a block bootstrap over record days. With few blocks they are too narrow (about 12-18% false exclusions of zero instead of 10% in a check on 2026 data, `evaluation/calibrate.py`), so 5 sessions is the primary horizon and 10 and 20 are supporting.
 
@@ -209,7 +219,7 @@ Since the first record the recorder has changed and the evaluation has one clari
 
 ### 2026-12-08
 
-- Claude answers are missing from the 8 records of 2026-11-27 to 2026-12-08: every call failed with HTTP 401 because the API key the recorder reads was no longer valid. The GPT side ran normally. The key was replaced on 2026-12-08, after that day's record; the recorder, the strategy and the LLM targets are unchanged. The records stay as they are. Under the evaluation rules a failed answer contributes nothing, so the Claude and `both_` groups have 8 fewer days than the GPT groups.
+- All Claude calls from 27 November through 8 December failed with HTTP 401. The key was replaced after the 8 December record. The recorder, strategy, targets and previous records were left unchanged. The coverage table above counts all failure types.
 
 ### 2026-11-26
 
