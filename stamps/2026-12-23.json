@@ -1,0 +1,19 @@
+{
+ "record": "2026-12-23.json",
+ "sha256": "b1eb3e3b19af8f5d61a3e6af6e40063ba74c0b1e2c024dc4ce2426a6b50e121c",
+ "stamped": {
+  "freetsa": {
+   "file": "2026-12-23.freetsa.tsr",
+   "granted": true,
+   "imprint_matches": true,
+   "time": "2026-12-23T00:13:39.458Z"
+  },
+  "digicert": {
+   "file": "2026-12-23.digicert.tsr",
+   "granted": true,
+   "imprint_matches": true,
+   "time": "2026-12-23T00:13:40Z",
+   "chain_verified": true
+  }
+ }
+}
